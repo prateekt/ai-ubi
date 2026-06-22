@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="description" content="AI saves $1.6T/yr vs human labor. 11/11 audited checks. Interactive case for equal UBI.">
+  <meta name="theme-color" content="#0a0e17">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Funded UBI — The $1.6 Trillion Case</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #121826;
+      --surface2: #1a2234;
+      --text: #e8ecf4;
+      --muted: #8b95a8;
+      --accent: #3dd6c3;
+      --accent2: #f5c842;
+      --danger: #ff6b6b;
+      --success: #4ade80;
+      --border: rgba(255,255,255,0.08);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .mesh {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(61,214,195,0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(245,200,66,0.08), transparent),
+        var(--bg);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header { text-align: center; padding: 3rem 0 2.5rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(74,222,128,0.12); color: var(--success);
+      border: 1px solid rgba(74,222,128,0.3);
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    h1 span { color: var(--accent); }
+    .lead {
+      font-size: 1.15rem; color: var(--muted); max-width: 640px;
+      margin: 0 auto 0.5rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; margin: 2.5rem 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stat:hover { border-color: rgba(61,214,195,0.4); transform: translateY(-2px); }
+    .stat .num {
+      font-size: 1.75rem; font-weight: 800; color: var(--accent2);
+      letter-spacing: -0.02em;
+    }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; }
+    section { margin: 3rem 0; }
+    h2 {
+      font-size: 1.35rem; font-weight: 700; margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .grid2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    }
+    @media (max-width: 768px) { .grid2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .formula {
+      font-family: ui-monospace, monospace;
+      background: var(--surface2);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+      border-left: 3px solid var(--accent);
+    }
+    .bar-row { margin: 0.65rem 0; }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; margin-bottom: 0.3rem;
+    }
+    .bar-track {
+      height: 10px; background: var(--surface2);
+      border-radius: 5px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 5px; }
+    .chart-box { overflow-x: auto; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      padding: 0;
+    }
+    summary {
+      padding: 1rem 1.25rem; cursor: pointer;
+      font-weight: 600; list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { border-bottom: 1px solid var(--border); }
+    details p {
+      padding: 1rem 1.25rem; color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem;
+    }
+    .links a {
+      color: var(--accent); text-decoration: none;
+      background: rgba(61,214,195,0.1);
+      border: 1px solid rgba(61,214,195,0.25);
+      padding: 0.45rem 0.9rem; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 500;
+    }
+    .links a:hover { background: rgba(61,214,195,0.2); }
+    .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .vs { grid-template-columns: 1fr; } }
+    .vs .win { border-color: rgba(74,222,128,0.35); }
+    .vs .lose { border-color: rgba(255,107,107,0.35); }
+    .vs h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .vs .big { font-size: 1.5rem; font-weight: 800; }
+    footer {
+      text-align: center; color: var(--muted);
+      font-size: 0.82rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" style="position:sticky;top:0;z-index:100;background:rgba(10,14,23,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);padding:0.65rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.5rem 1.25rem;font-family:-apple-system,sans-serif;font-size:0.85rem;">
+    <a href="brief.html" style="color:#3dd6c3;font-weight:700;text-decoration:none;">Complete Brief</a>
+    <a href="#stats" style="color:#8b95a8;text-decoration:none;">Stats</a>
+    <a href="#funding" style="color:#8b95a8;text-decoration:none;">Funding</a>
+    <a href="#faq" style="color:#8b95a8;text-decoration:none;">FAQ</a>
+    <a href="slides.md" style="color:#8b95a8;text-decoration:none;">Slides</a>
+    <span style="color:#4ade80;font-weight:600;margin-left:auto;">11/11 PASS</span>
+  </nav>
+
+  <div class="mesh"></div>
+  <div class="wrap">
+    <header>
+      <div class="badge">✓ 11/11 audit checks passed</div>
+      <h1>The <span>$1.6 Trillion</span> Question</h1>
+      <p class="lead">AI does $2 trillion of work per year at one-twelfth the cost of humans.
+      That gap is real, measured, and stress-tested. Who gets the dividend?</p>
+    </header>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="num">$1.64T</div><div class="lbl">Net savings / yr (2024)</div></div>
+      <div class="stat"><div class="num">11×</div><div class="lbl">Human cost for same output</div></div>
+      <div class="stat"><div class="num">$409</div><div class="lbl">Your fair share / month</div></div>
+      <div class="stat"><div class="num">$4.59T</div><div class="lbl">Surplus since 2020 (actual)</div></div>
+      <div class="stat"><div class="num">$5.50T</div><div class="lbl">Top AI fortunes (2024)</div></div>
+    </div>
+
+    <section>
+      <h2>The discovery</h2>
+      <div class="card">
+        <p>AI doesn't just add to GDP — it <em>replaces</em> expensive human work with cheap machine work.</p>
+        <div class="formula">
+          Net Gain = Human cost − AI cost<br>
+          2024: &nbsp;&nbsp;$1.80T − $159B = <strong>$1.64T/yr</strong>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;">
+          Stress-tested to <strong>6.0×</strong> human/AI ratio (half penetration + double op-cost).
+          Still positive. Audit A3.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cumulative surplus (2020–2026)</h2>
+      <div class="card chart-box"><svg viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3dd6c3" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3dd6c3" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <path d="M40.0,120.0 L113.3,111.4 L186.7,104.8 L260.0,95.2 L333.3,81.4 L406.7,63.1 L480.0,40.0 L480.0,120.0 Z" fill="url(#g)"/>
+  <path d="M40.0,116.4 L113.3,111.4 L186.7,104.8 L260.0,95.2 L333.3,81.4 L406.7,63.1 L480.0,40.0 " fill="none" stroke="#3dd6c3" stroke-width="2.5"/>
+  <circle cx="40.0" cy="116.4" r="4" fill="#3dd6c3"/><text x="40.0" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2020</text><circle cx="113.3" cy="111.4" r="4" fill="#3dd6c3"/><text x="113.3" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2021</text><circle cx="186.7" cy="104.8" r="4" fill="#3dd6c3"/><text x="186.7" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2022</text><circle cx="260.0" cy="95.2" r="4" fill="#3dd6c3"/><text x="260.0" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2023</text><circle cx="333.3" cy="81.4" r="4" fill="#3dd6c3"/><text x="333.3" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2024</text><circle cx="406.7" cy="63.1" r="4" fill="#8b95a8"/><text x="406.7" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2025</text><circle cx="480.0" cy="40.0" r="4" fill="#8b95a8"/><text x="480.0" y="152" fill="#8b95a8" font-size="10" text-anchor="middle">2026</text>
+</svg></div>
+    </section>
+
+    <section class="grid2">
+      <div>
+        <h2 id="funding">Funding $1k/mo UBI (2024)</h2>
+        <div class="card">
+          <div class="bar-row">
+            <div class="bar-label"><span>Productivity pool</span><span>40%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Fortune stock tax</span><span>54%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--accent2)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>AI GDP dividend</span><span>20%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:20%;background:#818cf8"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>AI wealth tax</span><span>13%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:13%;background:#f472b6"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Flow &amp; other</span><span>30%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:30%;background:#94a3b8"></div></div>
+          </div>
+          <p style="color:var(--muted);font-size:0.85rem;margin-top:1rem;">
+            Pool alone = 40% of cost. Wealth taxes close the gap. Audit A8.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h2>Same AI. Different institutions.</h2>
+        <div class="vs">
+          <div class="card win">
+            <h3 style="color:var(--success)">78% capture</h3>
+            <div class="big">2026</div>
+            <p style="color:var(--muted);font-size:0.85rem;">First sustainable year for $1k/mo UBI</p>
+          </div>
+          <div class="card lose">
+            <h3 style="color:var(--danger)">10% capture</h3>
+            <div class="big">$118.45T</div>
+            <p style="color:var(--muted);font-size:0.85rem;">Cumulative fiscal gap by 2053</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="faq">Objections — answered honestly</h2>
+      <details><summary>Can savings alone fund full UBI?</summary>
+        <p><strong>No — and we say so.</strong> The productivity pool covers ~40% of $1k/mo UBI.
+        Fortune taxes, AI GDP dividends, and wealth taxes close the rest. That's audit check A8.</p>
+      </details>
+      <details><summary>What if your numbers are wrong?</summary>
+        <p>We stress-test: half AI penetration, double operating costs → human/AI ratio still 6.0×.
+        11 automated audit checks. See <a href="audit.md" style="color:var(--accent)">audit.md</a>.</p>
+      </details>
+      <details><summary>Isn't this just welfare?</summary>
+        <p>No. It's a <em>productivity dividend</em> — like Alaska's Permanent Fund, but funded by AI
+        cost savings instead of oil. Everyone is a shareholder in the machine economy.</p>
+      </details>
+      <details><summary>Why not retrain workers instead?</summary>
+        <p>Retraining doesn't return the surplus already extracted. AI saves $1.6T/yr whether or not
+        displaced workers find new jobs. The question is who keeps that savings.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Go deeper</h2>
+      <div class="links">
+              <a href="brief.html" style="background:rgba(245,200,66,0.15);border-color:rgba(245,200,66,0.4);color:#f5c842;">Complete brief (print/share)</a>
+
+                        <a href="manifesto.md">Manifesto</a>
+        <a href="one-pager.md">One-pager</a>
+        <a href="pitch.md">Pitch scripts</a>
+        <a href="faq.md">Full FAQ</a>
+        <a href="world-class-case.md">World-class case</a>
+        <a href="audit.md">Audit report</a>
+        <a href="timeline.md">Timeline</a>
+        <a href="comparison.md">vs Federal programs</a>
+        <a href="chart-data.json">Chart data</a>
+        <a href="headlines.json">Slide headlines</a>
+      </div>
+    </section>
+
+    <footer>
+      Generated by ai-ubi-simulator · BEA-anchored · Evidence standards in docs/evidence-standards.md<br>
+      The technology created the surplus. We still choose who receives it.
+    </footer>
+  </div>
+</body>
+</html>

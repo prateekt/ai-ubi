@@ -1,0 +1,30 @@
+{
+  "name": "Poverty-line UBI",
+  "description": "$1,255/month ($15,060/yr) UBI — HHS poverty guideline. ~$5.2T/yr, fundable with strong AI wealth capture.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.05,
+    "automationDisplacementRate": 0.02,
+    "aiSurplusCaptureRate": 0.78,
+    "maturityFactor": 0.55
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.45,
+    "displacementLevyRate": 0.06,
+    "windfallTaxRate": 0.15,
+    "backstopTaxRate": 0.01,
+    "publicOwnershipShare": 0.15,
+    "fundDividendRate": 0.05,
+    "sovereignFundValue": 300000000000,
+    "annualAiWealthTaxRate": 0.058,
+    "wealthWindfallTaxRate": 0.50,
+    "topFortuneStockTaxRate": 0.57
+  },
+  "ubiPolicy": {
+    "annualAmount": 15060,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

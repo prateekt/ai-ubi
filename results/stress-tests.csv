@@ -1,0 +1,9 @@
+label,net_gain_2024,net_gain_2026,human_ai_ratio_2024,affordability_1000,sustainable,first_surplus_year,cumulative_gap
+"Baseline historical",1641936431358,2753513487235,11.34,0.397,false,-1,0
+"Half penetration",866619573108,1451571096735,11.91,0.209,false,-1,0
+"Double AI operating cost",1483140140562,2516693372235,5.67,0.358,false,-1,0
+"Combined pessimistic (historical)",787221427710,1333161039235,5.96,0.190,false,-1,0
+"Freedom Dividend (baseline)",1551562677763,2381481234646,12.46,0.375,true,2026,24958899054
+"Low growth stress",1511189549415,2191330624889,12.46,0.365,true,2026,194040317800
+"Moderate capture stress",1551562677763,2381481234646,12.46,0.375,true,2030,3920755667048
+"Combined forward pessimistic",1511189549415,2191330624889,12.46,0.365,true,2033,6441315482580

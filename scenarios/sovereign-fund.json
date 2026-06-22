@@ -1,0 +1,30 @@
+{
+  "name": "Sovereign Fund",
+  "description": "$1,000/month UBI via 35% public ownership of AI capital — Alaska Permanent Fund model at trillionaire scale.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.06,
+    "automationDisplacementRate": 0.02,
+    "aiSurplusCaptureRate": 0.75,
+    "maturityFactor": 0.60
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.40,
+    "displacementLevyRate": 0.06,
+    "windfallTaxRate": 0.15,
+    "backstopTaxRate": 0.008,
+    "publicOwnershipShare": 0.35,
+    "fundDividendRate": 0.06,
+    "sovereignFundValue": 500000000000,
+    "annualAiWealthTaxRate": 0.050,
+    "wealthWindfallTaxRate": 0.45,
+    "topFortuneStockTaxRate": 0.48
+  },
+  "ubiPolicy": {
+    "annualAmount": 12000,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

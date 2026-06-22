@@ -1,0 +1,29 @@
+{
+  "name": "Baseline",
+  "description": "Counterfactual without UBI. Moderate AI growth, low surplus capture.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.02,
+    "automationDisplacementRate": 0.01,
+    "aiSurplusCaptureRate": 0.15,
+    "maturityFactor": 0.3
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.15,
+    "displacementLevyRate": 0.02,
+    "windfallTaxRate": 0.05,
+    "backstopTaxRate": 0.0,
+    "publicOwnershipShare": 0.0,
+    "fundDividendRate": 0.04,
+    "sovereignFundValue": 0.0,
+    "annualAiWealthTaxRate": 0.005,
+    "wealthWindfallTaxRate": 0.05
+  },
+  "ubiPolicy": {
+    "annualAmount": 0,
+    "adminOverhead": 0.03,
+    "indexToInflation": true,
+    "eligibilityRate": 1.0
+  }
+}

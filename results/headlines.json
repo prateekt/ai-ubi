@@ -1,0 +1,30 @@
+{
+  "generated": "ai-ubi-simulator",
+  "audit_passed": 11,
+  "audit_total": 11,
+  "audit_status": "PASS",
+  "hero_stats": [
+    {"label": "Net productivity gain (2024)", "value": "$1.64T", "unit": "USD/yr", "status": "ESTIMATE", "audit": "A1,A7"},
+    {"label": "Human / AI cost ratio", "value": "11.3", "unit": "x", "status": "ESTIMATE", "audit": "A3", "stress_floor": "6.0"},
+    {"label": "Per-capita fair share", "value": "409", "unit": "USD/mo", "status": "DERIVED", "audit": "A10"},
+    {"label": "Cumulative surplus 2020-2024", "value": "$4.59T", "unit": "USD", "status": "ACTUAL", "audit": "A10"},
+    {"label": "Top AI fortunes", "value": "$5.50T", "unit": "USD", "status": "ACTUAL"},
+    {"label": "$1k/mo UBI annual cost", "value": "$4.14T", "unit": "USD/yr", "status": "DERIVED"},
+    {"label": "Pool covers % of $1k UBI", "value": "40", "unit": "percent", "status": "DERIVED", "audit": "A8"},
+    {"label": "First sustainable year ($1k, 78% capture)", "value": "2026", "unit": "year", "status": "COUNTERFACTUAL", "audit": "A5"}
+  ],
+  "taglines": [
+    "AI does the work. Everyone gets the dividend.",
+    "The surplus is $1.6 trillion per year. Who keeps it?",
+    "11x cheaper than humans. 335 million shareholders.",
+    "Not welfare. A productivity dividend.",
+    "The technology decided. We still choose the institution."
+  ],
+  "links": {
+    "start_here": "START-HERE.md",
+    "one_pager": "one-pager.md",
+    "world_class_case": "world-class-case.md",
+    "audit": "audit.md",
+    "evidence_standards": "../docs/evidence-standards.md"
+  }
+}

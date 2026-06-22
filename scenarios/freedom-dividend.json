@@ -1,0 +1,30 @@
+{
+  "name": "Freedom Dividend",
+  "description": "$1,000/month ($12k/yr) UBI — ~$4.1T/yr. Less than 1% of US household wealth annually; fundable by taxing AI fortune growth.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.05,
+    "automationDisplacementRate": 0.018,
+    "aiSurplusCaptureRate": 0.78,
+    "maturityFactor": 0.55
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.45,
+    "displacementLevyRate": 0.06,
+    "windfallTaxRate": 0.15,
+    "backstopTaxRate": 0.01,
+    "publicOwnershipShare": 0.12,
+    "fundDividendRate": 0.05,
+    "sovereignFundValue": 200000000000,
+    "annualAiWealthTaxRate": 0.055,
+    "wealthWindfallTaxRate": 0.50,
+    "topFortuneStockTaxRate": 0.52
+  },
+  "ubiPolicy": {
+    "annualAmount": 12000,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

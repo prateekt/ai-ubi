@@ -1,0 +1,30 @@
+{
+  "name": "Living Wage UBI",
+  "description": "$2,000/month ($24k/yr) UBI — ~$8.3T/yr. Requires sovereign AI fund + high wealth capture as fortunes scale to trillionaire cohort.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.06,
+    "automationDisplacementRate": 0.02,
+    "aiSurplusCaptureRate": 0.88,
+    "maturityFactor": 0.65
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.50,
+    "displacementLevyRate": 0.07,
+    "windfallTaxRate": 0.20,
+    "backstopTaxRate": 0.012,
+    "publicOwnershipShare": 0.40,
+    "fundDividendRate": 0.06,
+    "sovereignFundValue": 500000000000,
+    "annualAiWealthTaxRate": 0.085,
+    "wealthWindfallTaxRate": 0.55,
+    "topFortuneStockTaxRate": 0.82
+  },
+  "ubiPolicy": {
+    "annualAmount": 24000,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

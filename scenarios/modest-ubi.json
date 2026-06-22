@@ -1,0 +1,30 @@
+{
+  "name": "Modest UBI",
+  "description": "$500/month ($6k/yr) UBI — costs ~$2T/yr, less than 3 top AI fortunes combined. Funded via AI wealth capture.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.04,
+    "automationDisplacementRate": 0.015,
+    "aiSurplusCaptureRate": 0.60,
+    "maturityFactor": 0.5
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.35,
+    "displacementLevyRate": 0.05,
+    "windfallTaxRate": 0.10,
+    "backstopTaxRate": 0.005,
+    "publicOwnershipShare": 0.05,
+    "fundDividendRate": 0.04,
+    "sovereignFundValue": 0.0,
+    "annualAiWealthTaxRate": 0.035,
+    "wealthWindfallTaxRate": 0.40,
+    "topFortuneStockTaxRate": 0.32
+  },
+  "ubiPolicy": {
+    "annualAmount": 6000,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

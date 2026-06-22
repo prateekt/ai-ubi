@@ -1,0 +1,100 @@
+{
+  "generated": "ai-ubi-simulator",
+  "historical": [
+    {
+  "year": 2020,
+  "vintage": "actual",
+  "ai_output": 541676060000,
+  "human_cost": 475972366741,
+  "ai_cost": 48750845400,
+  "net_gain": 427221521341,
+  "human_ai_ratio": 9.76,
+  "cumulative_net_gain": 427221521341,
+  "per_capita_monthly": 15465
+},
+    {
+  "year": 2021,
+  "vintage": "actual",
+  "ai_output": 749580465000,
+  "human_cost": 663278230159,
+  "ai_cost": 65963080920,
+  "net_gain": 597315149239,
+  "human_ai_ratio": 10.06,
+  "cumulative_net_gain": 1024536670581,
+  "per_capita_monthly": 21597
+},
+    {
+  "year": 2022,
+  "vintage": "actual",
+  "ai_output": 982350966000,
+  "human_cost": 872727587994,
+  "ai_cost": 83499832110,
+  "net_gain": 789227755884,
+  "human_ai_ratio": 10.45,
+  "cumulative_net_gain": 1813764426465,
+  "per_capita_monthly": 28416
+},
+    {
+  "year": 2023,
+  "vintage": "actual",
+  "ai_output": 1407444696000,
+  "human_cost": 1250775113124,
+  "ai_cost": 115410465072,
+  "net_gain": 1135364648052,
+  "human_ai_ratio": 10.84,
+  "cumulative_net_gain": 2949129074517,
+  "per_capita_monthly": 40680
+},
+    {
+  "year": 2024,
+  "vintage": "actual",
+  "ai_output": 2035849882000,
+  "human_cost": 1800732722154,
+  "ai_cost": 158796290796,
+  "net_gain": 1641936431358,
+  "human_ai_ratio": 11.34,
+  "cumulative_net_gain": 4591065505874,
+  "per_capita_monthly": 58831
+},
+    {
+  "year": 2025,
+  "vintage": "estimate",
+  "ai_output": 2687097000000,
+  "human_cost": 2376253832690,
+  "ai_cost": 198845178000,
+  "net_gain": 2177408654690,
+  "human_ai_ratio": 11.95,
+  "cumulative_net_gain": 6768474160564,
+  "per_capita_monthly": 77811
+},
+    {
+  "year": 2026,
+  "vintage": "projection",
+  "ai_output": 3383144500000,
+  "human_cost": 2990333602235,
+  "ai_cost": 236820115000,
+  "net_gain": 2753513487235,
+  "human_ai_ratio": 12.63,
+  "cumulative_net_gain": 9521987647798,
+  "per_capita_monthly": 98135
+}
+  ],
+  "funding_stack_2024": {
+    "productivity_pool": 1641936431358,
+    "fortune_stock_tax": 2230800000000,
+    "ai_gdp_dividend": 844608576240,
+    "ai_wealth_tax": 526472679190,
+    "flow_and_other": 1234286495115,
+    "ubi_cost_1000": 4139548102200,
+    "pool_covers_pct": 39.7
+  },
+  "scenarios": {
+    "freedom_dividend_first_sustainable_year": 2026,
+    "concentration_failure_cumulative_gap": 118450774119521
+  },
+  "stress_floor": {
+    "label": "Combined pessimistic (historical)",
+    "human_ai_ratio_2024": 5.96,
+    "net_gain_2024": 787221427710
+  }
+}

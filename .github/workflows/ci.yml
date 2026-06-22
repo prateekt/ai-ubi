@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run tests
+        run: mvn test
+
+      - name: Generate simulation results
+        run: mvn exec:java -Dexec.args="--run-all --historical --justifications --sensitivity --output results/"
+
+      - name: Upload results artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-results
+          path: results/

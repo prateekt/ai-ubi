@@ -1,0 +1,8 @@
+year,vintage,per_capita_yr,per_capita_mo,poverty_coverage_pct,median_income_boost_pct,affordability_500,affordability_1000,affordability_2000,surplus_pct_gdp,surplus_pct_federal_receipts,fortune_years_ubi_1k,alaska_pfd_multiple,displacement_comp_ratio,human_ai_ratio,ai_share_gdp_pct
+2020,actual,1289,107,8.6,1.7,0.206,0.103,0.052,2.03,8.7,0.43,0.8,11.12,9.76,2.6
+2021,actual,1800,150,12.0,2.4,0.289,0.144,0.072,2.56,12.2,0.53,1.1,9.36,10.06,3.2
+2022,actual,2368,197,15.7,3.2,0.381,0.191,0.095,3.10,16.1,0.46,1.4,8.50,10.45,3.9
+2023,actual,3390,283,22.5,4.5,0.549,0.274,0.137,4.15,23.2,0.77,2.0,8.27,10.84,5.1
+2024,actual,4903,409,32.6,6.6,0.793,0.397,0.198,5.70,33.5,1.33,2.9,8.94,11.34,7.1
+2025,estimate,6484,540,43.1,8.7,1.052,0.526,0.263,7.29,44.4,1.64,3.8,8.89,11.95,9.0
+2026,projection,8178,681,54.3,11.0,1.330,0.665,0.333,8.90,56.2,1.98,4.8,8.87,12.63,10.9

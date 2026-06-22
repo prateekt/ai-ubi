@@ -1,0 +1,30 @@
+{
+  "name": "Concentration Failure",
+  "description": "$12k/yr UBI with only 10% capture — fortunes grow while public revenue collapses.",
+  "startYear": 2024,
+  "horizonYears": 30,
+  "aiDynamics": {
+    "productivityGrowthRate": 0.06,
+    "automationDisplacementRate": 0.03,
+    "aiSurplusCaptureRate": 0.10,
+    "maturityFactor": 0.5
+  },
+  "taxPolicy": {
+    "aiSurplusTaxRate": 0.10,
+    "displacementLevyRate": 0.02,
+    "windfallTaxRate": 0.05,
+    "backstopTaxRate": 0.0,
+    "publicOwnershipShare": 0.0,
+    "fundDividendRate": 0.04,
+    "sovereignFundValue": 0.0,
+    "annualAiWealthTaxRate": 0.002,
+    "wealthWindfallTaxRate": 0.03,
+    "topFortuneStockTaxRate": 0.0
+  },
+  "ubiPolicy": {
+    "annualAmount": 12000,
+    "adminOverhead": 0.03,
+    "indexToInflation": false,
+    "eligibilityRate": 1.0
+  }
+}

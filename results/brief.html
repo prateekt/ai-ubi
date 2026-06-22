@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI saves $1.6T/yr vs human labor. Audited case for equal UBI as a productivity dividend.">
+  <title>AI-Funded UBI — The Complete Brief</title>
+  <style>
+    :root {
+      --ink: #0f172a; --muted: #475569; --accent: #0d9488;
+      --gold: #b45309; --line: #e2e8f0; --bg: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #f1f5f9; --muted: #94a3b8; --line: #334155; --bg: #0f172a; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.65; font-size: 17px;
+    }
+    .page { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .kicker {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .deck {
+      font-family: -apple-system, sans-serif;
+      font-size: 1.05rem; color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem; margin: 1.5rem 0 2rem;
+    }
+    .badge {
+      display: inline-block; font-family: -apple-system, sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      background: #ecfdf5; color: #047857;
+      border: 1px solid #a7f3d0; padding: 0.3rem 0.75rem;
+      border-radius: 999px; margin-bottom: 1.5rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      .badge { background: #064e3b; color: #6ee7b7; border-color: #047857; }
+    }
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem; margin: 2rem 0;
+      font-family: -apple-system, sans-serif;
+    }
+    @media (max-width: 500px) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      border: 1px solid var(--line); border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .stat strong {
+      display: block; font-size: 1.35rem; color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+    h2 {
+      font-size: 1.2rem; margin: 2rem 0 0.75rem;
+      font-family: -apple-system, sans-serif;
+    }
+    .formula {
+      font-family: ui-monospace, monospace;
+      background: #f8fafc; border: 1px solid var(--line);
+      padding: 1rem; border-radius: 8px; font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .formula { background: #1e293b; }
+    }
+    ul { margin: 0.75rem 0 0.75rem 1.25rem; }
+    li { margin: 0.4rem 0; }
+    .pitch {
+      background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 8px; padding: 1rem 1.25rem;
+      font-style: italic; margin: 1.5rem 0;
+      position: relative;
+    }
+    @media (prefers-color-scheme: dark) {
+      .pitch { background: #422006; border-color: #92400e; }
+    }
+    .copy-btn {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      background: var(--accent); color: #fff; border: none;
+      padding: 0.35rem 0.7rem; border-radius: 6px;
+      cursor: pointer; margin-top: 0.75rem;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    .nav {
+      font-family: -apple-system, sans-serif;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 2.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--line); font-size: 0.88rem;
+    }
+    .nav a { color: var(--accent); }
+    .foot {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.8rem; color: var(--muted);
+      margin-top: 1.5rem;
+    }
+    @media print {
+      .copy-btn, .nav { display: none; }
+      .page { padding: 0; max-width: 100%; }
+      body { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <div class="kicker">Productivity Dividend · Audited Case</div>
+    <h1>AI-Funded Universal Basic Income</h1>
+    <div class="badge">✓ 11/11 audit checks passed</div>
+    <p class="deck">AI does trillions of dollars of work at a fraction of human cost.
+    That surplus is measurable today. Equal UBI returns it to everyone — not only shareholders.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>$1.64T/yr</strong><span>Net AI savings (2024)</span></div>
+      <div class="stat"><strong>11×</strong><span>Human cost for same output</span></div>
+      <div class="stat"><strong>$409/mo</strong><span>Per-person fair share</span></div>
+      <div class="stat"><strong>$4.59T</strong><span>Surplus since 2020 (actual)</span></div>
+    </div>
+
+    <h2>The discovery</h2>
+    <p>AI does not merely add to GDP — it replaces expensive human labor with cheap machine labor. The gap is the UBI pool:</p>
+    <div class="formula">Net Gain = Human cost − AI cost<br>2024: &nbsp;$1.80T − $159B = <strong>$1.64T/yr</strong></div>
+    <p>Stress-tested (half penetration, double op-cost): ratio still <strong>6.0×</strong>. Surplus remains positive.</p>
+
+    <h2>How it gets paid for</h2>
+    <ul>
+      <li><strong>Productivity pool</strong> — $1.64T/yr (40% of $1k/mo UBI)</li>
+      <li><strong>Fortune stock tax</strong> — $2.23T/yr on concentrated AI wealth</li>
+      <li><strong>AI GDP dividend + wealth taxes</strong> — $2.61T/yr additional</li>
+    </ul>
+    <p>We do <em>not</em> claim savings alone fund full UBI. Wealth capture closes the gap. Audit A8.</p>
+
+    <h2>The fork</h2>
+    <ul>
+      <li><strong>78% capture</strong> → $1k/mo UBI sustainable from <strong>2026</strong> (counterfactual sim)</li>
+      <li><strong>10% capture</strong> → <strong>$118.45T</strong> cumulative deficit by 2053</li>
+    </ul>
+    <p>Same technology. Different institutions. The binding constraint is capture — not AI capability.</p>
+
+    <h2>30-second pitch</h2>
+    <div class="pitch" id="pitch">AI already produces $2.04T of economic value per year in the US. Doing the same work with humans would cost 11 times more. That $1.64T annual savings is real — measured against BEA data. If we split it equally, that's $409 a month for every American.</div>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('pitch').innerText).then(()=>this.textContent='Copied!')">Copy pitch</button>
+
+    <h2>What we will not claim</h2>
+    <ul>
+      <li>That productivity savings alone pay for $1k/mo UBI (they cover ~40%)</li>
+      <li>That Freedom Dividend sustainability is proven policy — it is a labeled counterfactual</li>
+      <li>That AI output estimates are exact — they are BEA-anchored estimates with stress floors</li>
+    </ul>
+
+    <nav class="nav">
+      <a href="index.html">Interactive dashboard</a> ·
+      <a href="executive-summary.md">Executive summary</a> ·
+      <a href="slides.md">Slide deck</a> ·
+      <a href="faq.md">FAQ</a> ·
+      <a href="audit.md">Audit</a>
+    </nav>
+    <p class="foot">ai-ubi-simulator · BEA-anchored · Regenerate: mvn exec:java -Dexec.args="--output results/"</p>
+  </article>
+</body>
+</html>
