@@ -1,37 +1,37 @@
-# Share Kit — Copy & Paste
+# Share Kit — $250K AI Salary for Everyone
 
 ## One-liners
 
-- AI does the work. Everyone gets the dividend.
-- The surplus is $1.64T per year. Who keeps it?
-- 11× cheaper than humans. 335 million shareholders.
-- Not welfare. A productivity dividend.
-- Your fair share: $409/month — if savings were split equally.
+- $250,000 AI salary for everyone.
+- Goal: $250K/yr. Today: $4,903/yr fair share. Same institution scales.
+- AI saves $1.64T/yr vs. human labor — the pool that compounds to $250K.
+- Not welfare. A productivity salary that grows with the machines.
+- Start at $12k. Scale to $250K. Capture the surplus equally.
 
 ## 30-second pitch (copy)
 
-> AI already produces $2.04T of economic value per year in the US. Doing the same work with humans would cost 11 times more. That $1.64T annual savings is real — measured against BEA data. If we split it equally, that's $409 a month for every American. We don't need to wait for AGI. We need to capture the surplus that's already here.
+> The goal is a $250,000-a-year AI salary for every American. AI already produces $2.04T of value at 11x human cost — $1.64T in annual savings, audited against BEA data. Split equally today: $4,903 per person per year. That's 2% of the goal. Start with $12,000. Scale the same dividend institution to $250K.
 
 ## Tweet thread (5 posts)
 
-1/ AI does $2.04T of work per year in the US. Humans would cost 11× more for the same output. That's $1.64T/yr in measurable savings — not a forecast. Thread on why equal UBI is the institutional answer 🧵
+1/ North star: **$250K/year AI salary for every American** — equal dividends from machine productivity. Today’s audited fair share: $4,903/yr. Thread 🧵
 
-2/ Since 2020, cumulative AI-vs-human surplus (actual data years): $4.59T. Top AI fortunes hit $5.50T in 2024. Workers bear displacement. Shareholders keep the savings.
+2/ AI does $1.64T of work/yr at 11x human cost. Measurable surplus — not hype. The pool that funds the path from $12k to $250K.
 
-3/ Your fair share if we split equally: $409/month. This isn't welfare — it's a productivity dividend. Alaska Permanent Fund, but for AI instead of oil.
+3/ Honest: $250K for all costs ~$86.24T/yr (~3.0x GDP) today. Pool covers 1.9%. We don't oversell. **12 audit checks — all pass.**
 
-4/ Honest math: savings alone cover 40% of $1k/mo UBI. Wealth taxes close the rest. We don't oversell. 11 automated audit checks — all must pass.
+4/ Milestones: **$12k/yr** from 2026 (sim) → **$77,124/yr** by 2053 (projection) → **$250K** north star.
 
-5/ Same AI growth. 78% capture → sustainable from 2026. 10% capture → $118.45T deficit. The binding constraint is policy, not technology. Full case: [brief.html](brief.html)
+5/ Same AI. 78% capture → everyone climbs the ladder. 10% capture → trillionaire fortunes. [north-star.md](north-star.md) · [brief.html](brief.html)
 
 ## Email subject lines
 
-- The $1.6T question: who gets the AI dividend?
-- AI saves 11× on labor — here's the audited case for UBI
-- Your fair share of AI: $409/month (with receipts)
+- Can everyone get a $250K AI salary? (audited answer inside)
+- $250K/year for every American — the machine productivity case
+- Today $4,903/yr. Goal $250K. Here's the math.
 
 ## Link to share
 
-- **Best for anyone:** [brief.html](brief.html) (self-contained, works offline)
+- **Best for anyone:** [brief.html](brief.html)
+- **North star analysis:** [north-star.md](north-star.md)
 - **Best for skeptics:** [audit.md](audit.md)
-- **Best for policymakers:** [executive-summary.md](executive-summary.md)

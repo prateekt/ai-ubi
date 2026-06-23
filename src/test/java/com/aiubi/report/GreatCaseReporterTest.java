@@ -17,10 +17,10 @@ class GreatCaseReporterTest {
         assertTrue(Files.exists(dir.resolve("brief.html")));
         assertTrue(Files.exists(dir.resolve("executive-summary.md")));
         assertTrue(Files.exists(dir.resolve("slides.md")));
-        assertTrue(Files.exists(dir.resolve("share.md")));
+        assertTrue(Files.exists(dir.resolve("north-star.md")));
 
         String brief = Files.readString(dir.resolve("brief.html"));
-        assertTrue(brief.contains("Complete Brief"));
+        assertTrue(brief.contains("$250,000 AI Salary"));
         assertTrue(brief.contains("Copy pitch"));
         assertTrue(brief.contains("audit checks passed"));
 

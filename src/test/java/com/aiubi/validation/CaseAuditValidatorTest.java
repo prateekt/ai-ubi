@@ -13,6 +13,6 @@ class CaseAuditValidatorTest {
             assertTrue(check.passed(), check.id() + ": " + check.description() + " — " + check.detail());
         }
         assertTrue(report.allPassed());
-        assertEquals(11, report.checks().size());
+        assertEquals(12, report.checks().size());
     }
 }

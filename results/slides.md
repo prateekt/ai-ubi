@@ -1,111 +1,99 @@
-# AI-Funded UBI — Slide Deck (10 slides)
+# $250K AI Salary — Slide Deck (10 slides)
 
-*Speaker notes included · Data: [headlines.json](headlines.json) · 11/11 audit PASS*
+*Speaker notes included · [north-star.md](north-star.md) · 12/12 audit PASS*
 
 ---
 
 ## Slide 1 — Title
 
-**AI does the work. Everyone gets the dividend.**
+**$250,000 AI Salary for Everyone**
 
-The $1.6 Trillion Case for Equal UBI
+Machine productivity. Equal dividends. Elite-scale returns for all.
 
-*Speaker:* Open with the question: "Who keeps the savings when machines do human work for 1/11th the cost?"
-
----
-
-## Slide 2 — The hook
-
-| Today | |
-|-------|---|
-| AI output (2024) | $2.04T |
-| Human cost for same work | $1.80T |
-| **Net savings** | **$1.64T/yr** |
-
-*Speaker:* This is not future hype. BEA-anchored, audited, stress-tested.
+*Speaker:* "The goal isn't $500/month. It's a $250K/year AI salary for every American — and here's the audited path."
 
 ---
 
-## Slide 3 — The ratio
+## Slide 2 — The north star
+
+| | |
+|--|--|
+| **Goal** | **$250,000 / year** per person |
+| **Today (fair share)** | **$4,903 / year** (2.0% of goal) |
+| **AI surplus pool** | **$1.64T / year** |
+
+---
+
+## Slide 3 — The engine
 
 # **11×**
 
-Humans cost eleven times more for the same economically valuable output.
-
-Stress floor (worst case): **6.0×** — still positive.
+Humans cost eleven times more for the same output. That gap funds the dividend — at every scale.
 
 ---
 
-## Slide 4 — Your fair share
+## Slide 4 — Milestones
 
-# **$409 / month**
-
-If we split 2024 savings equally among 335 million Americans.
-
-Cumulative since 2020 (actual years): **$4.59T**
+| Stage | Amount | When |
+|-------|--------|------|
+| Today | $4,903/yr | 2024 audited |
+| Near-term | $12,000/yr | From **2026** (sim) |
+| 2053 path | $77,124/yr | Projection |
+| **North star** | **$250,000/yr** | Horizon |
 
 ---
 
-## Slide 5 — Where the money went
+## Slide 5 — Honest math
 
-Top AI fortunes (2024): **$5.50T**
+Full $250K program: **$86.24T/yr** (~3.0× GDP)
 
-> More than one full year of $1,000/month UBI for every American (~$4.14T/yr).
+Today's pool covers: **1.9%**
 
-*Speaker:* The surplus exists. The question is capture.
+We say this out loud. Audit A12.
 
 ---
 
 ## Slide 6 — Not welfare
 
-**Productivity dividend** — Alaska Permanent Fund model
+**AI salary dividend** — Alaska Permanent Fund at scale
 
-- Oil royalties → every Alaskan
-- AI savings → every American
-
-"Not welfare. A dividend from a shared technological windfall."
+$12k now → $250K as AI compounds
 
 ---
 
-## Slide 7 — Honest funding (we don't oversell)
+## Slide 7 — Funding $12k (first win)
 
 | Source | Share of $1k/mo UBI |
 |--------|---------------------|
 | Productivity pool | 40% |
-| Fortune + GDP + wealth taxes | 60% |
-
-We say this out loud. Audit check A8 requires it.
+| Wealth + GDP taxes | 60% |
 
 ---
 
 ## Slide 8 — The fork
 
-| Capture rate | Outcome |
-|--------------|---------|
-| **78%** | $1k/mo sustainable from **2026** |
-| **10%** | **$118.45T** cumulative deficit |
+| Capture | Outcome |
+|---------|---------|
+| **78%** | $12k/yr from **2026** |
+| **10%** | **$118.45T** deficit |
 
-Same AI. Different institutions.
+Same AI. Same path to $250K — or trillionaire fortunes.
 
 ---
 
 ## Slide 9 — What to do
 
-1. AI GDP satellite account
-2. Sovereign productivity fund
-3. State pilots now
-
-*Speaker:* The technology decided. We still choose the institution.
+1. Name **$250K** as the policy north star
+2. Launch **$12k** milestone now
+3. Track progress via AI GDP account
 
 ---
 
 ## Slide 10 — Close
 
-**The surplus is $1.6 trillion per year.**
+**Goal: $250,000 a year. For everyone.**
 
-**Who keeps it?**
+**Today: $4,903. The mechanism scales.**
 
-[brief.html](brief.html) · [audit.md](audit.md) · github.com/ai-ubi
-
-*Speaker:* Leave one number on screen: **$409/month** — their fair share.
+[brief.html](brief.html) · [north-star.md](north-star.md)
 

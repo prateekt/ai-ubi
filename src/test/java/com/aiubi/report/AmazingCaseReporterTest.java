@@ -25,6 +25,7 @@ class AmazingCaseReporterTest {
 
         String json = Files.readString(dir.resolve("headlines.json"));
         assertTrue(json.contains("\"audit_status\": \"PASS\""));
+        assertTrue(json.contains("250000"));
         assertTrue(json.contains("hero_stats"));
     }
 }

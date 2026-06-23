@@ -1,6 +1,6 @@
 # AI-Funded UBI — FAQ (Objections Answered)
 
-*11/11 audit checks passed · [audit](audit.md) · [evidence standards](../docs/evidence-standards.md)*
+*12/12 audit checks passed · [audit](audit.md) · [evidence standards](../docs/evidence-standards.md)*
 
 ### Can productivity savings alone fund $1,000/month UBI?
 

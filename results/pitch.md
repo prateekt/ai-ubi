@@ -1,10 +1,10 @@
-# AI UBI — Pitch Scripts
+# $250,000 AI Salary for Everyone — Pitch Scripts
 
 *All numbers from audited simulator. Verify: [audit.md](audit.md)*
 
 ## 30 seconds
 
-> AI already produces **two trillion dollars** of economic value per year in the US. Doing the same work with humans would cost **eleven times more**. That **$1.6 trillion annual savings** is real — we measured it against BEA data. If we split it equally, that's **$409 a month** for every American. We don't need to wait for AGI. We need to capture the surplus that's already here.
+> The goal is a **$250,000-a-year AI salary for every American** — not someday magic, but equal dividends from machine productivity. AI already does **two trillion dollars** of work per year at **one-twelfth** the cost of humans. That's **$1.6 trillion in annual savings** — audited against BEA data. Split equally today, that's **$4,903 a year** per person — 2% of the goal. Start with $1,000 a month. Scale the same institution to $250K. The surplus is already here.
 
 ## 2 minutes
 

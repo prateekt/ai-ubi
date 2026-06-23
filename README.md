@@ -1,18 +1,18 @@
-# AI-Funded Universal Basic Income
+# $250,000 AI Salary for Everyone
 
-### AI does $2 trillion of work per year. Humans would cost 11× more. That $1.6 trillion gap belongs to everyone.
+### The goal: a universal $250K/year AI salary dividend — funded by capturing machine productivity equally.
 
-A **rigorous, audited** case for equal UBI — built on BEA data, a Java macro simulator, and 11 automated consistency checks.
+A **rigorous, audited** case for equal AI salary dividends — built on BEA data, a Java macro simulator, and 12 automated consistency checks.
 
 | | |
 |:--|:--|
-| **$1.64T/yr** | Net AI-vs-human savings (2024, audited) |
-| **11.3×** | Human cost for the same work (6× under worst stress) |
-| **$409/mo** | Per-person fair share if savings were split equally |
-| **$4.59T** | Cumulative surplus, 2020–2024 actual years |
-| **11/11** | Internal audit checks passed |
+| **$250K/yr** | North-star AI salary dividend for every American |
+| **~$4,908/yr** | Today's audited fair share (2% of goal) |
+| **$1.64T/yr** | Net AI-vs-human savings pool (2024) |
+| **$12K/yr** | Near-term milestone ($1k/mo) — sustainable from 2026 (sim) |
+| **12/12** | Internal audit checks passed |
 
-**→ [Complete brief](results/brief.html)** · [Dashboard](results/index.html) · [Executive summary](results/executive-summary.md) · [Slides](results/slides.md) · [START HERE](results/START-HERE.md) · [Share kit](results/share.md) · [Audit](results/audit.md)
+**→ [Complete brief](results/brief.html)** · [North star](results/north-star.md) · [Dashboard](results/index.html) · [Slides](results/slides.md) · [Audit](results/audit.md)
 
 ---
 

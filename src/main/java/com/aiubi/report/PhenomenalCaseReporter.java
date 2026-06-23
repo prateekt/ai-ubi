@@ -4,6 +4,7 @@ import com.aiubi.data.USBaseline2024;
 import com.aiubi.historical.HistoricalBackcastEngine;
 import com.aiubi.historical.HistoricalYearResult;
 import com.aiubi.justification.FundingStackAnalyzer;
+import com.aiubi.justification.NorthStarSalaryAnalyzer;
 import com.aiubi.justification.ProgramComparisonAnalyzer;
 import com.aiubi.justification.StressTestRunner;
 import com.aiubi.justification.UbiJustificationMeasures;
@@ -66,7 +67,8 @@ public class PhenomenalCaseReporter {
                 SimulationEngine.firstSustainableYear(freedom),
                 SimulationEngine.cumulativeFiscalGap(failure),
                 pessimistic,
-                new ProgramComparisonAnalyzer().compare2024());
+                new ProgramComparisonAnalyzer().compare2024(),
+                new NorthStarSalaryAnalyzer().analyze());
     }
 
     private void enhanceStartHere(Path path) throws IOException {
@@ -102,7 +104,7 @@ public class PhenomenalCaseReporter {
                 <head>
                   <meta charset="UTF-8">
                   <meta name="viewport" content="width=device-width, initial-scale=1">
-                  <title>AI-Funded UBI — The $1.6 Trillion Case</title>
+                  <title>$250,000 AI Salary for Everyone</title>
                   <style>
                     :root {
                       --bg: #0a0e17;
@@ -251,17 +253,18 @@ public class PhenomenalCaseReporter {
                   <div class="wrap">
                     <header>
                       <div class="badge">✓ %d/%d audit checks passed</div>
-                      <h1>The <span>$1.6 Trillion</span> Question</h1>
-                      <p class="lead">AI does $2 trillion of work per year at one-twelfth the cost of humans.
-                      That gap is real, measured, and stress-tested. Who gets the dividend?</p>
+                      <h1><span>$250K</span> AI Salary for Everyone</h1>
+                      <p class="lead">The goal: a universal <strong>$250,000/year</strong> AI salary dividend.
+                      Today's audited fair share is <strong>$%,.0f/yr</strong> (%.1f%% of target).
+                      AI saves <strong>%s/yr</strong> vs. human labor — the pool that scales to the north star.</p>
                     </header>
 
                     <div class="stats">
-                      <div class="stat"><div class="num">%s</div><div class="lbl">Net savings / yr (2024)</div></div>
-                      <div class="stat"><div class="num">%.0f×</div><div class="lbl">Human cost for same output</div></div>
-                      <div class="stat"><div class="num">$%.0f</div><div class="lbl">Your fair share / month</div></div>
-                      <div class="stat"><div class="num">%s</div><div class="lbl">Surplus since 2020 (actual)</div></div>
-                      <div class="stat"><div class="num">%s</div><div class="lbl">Top AI fortunes (2024)</div></div>
+                      <div class="stat"><div class="num">$%,.0f</div><div class="lbl">North star / yr</div></div>
+                      <div class="stat"><div class="num">$%,.0f</div><div class="lbl">Fair share today / yr</div></div>
+                      <div class="stat"><div class="num">%s</div><div class="lbl">AI surplus pool / yr</div></div>
+                      <div class="stat"><div class="num">$%,.0f</div><div class="lbl">Projected 2053 / yr</div></div>
+                      <div class="stat"><div class="num">%d</div><div class="lbl">$12k milestone year</div></div>
                     </div>
 
                     <section>
@@ -332,6 +335,10 @@ public class PhenomenalCaseReporter {
 
                     <section>
                       <h2>Objections — answered honestly</h2>
+                      <details><summary>Can we pay $250K/year to everyone today?</summary>
+                        <p><strong>No — and we say so.</strong> A universal $250K dividend costs ~%s/yr (~%.1fx GDP).
+                        Today's pool covers ~%.1f%%. The goal is a <em>horizon</em>; $12k/yr is the near-term milestone (audit A12).</p>
+                      </details>
                       <details><summary>Can savings alone fund full UBI?</summary>
                         <p><strong>No — and we say so.</strong> The productivity pool covers ~%.0f%% of $1k/mo UBI.
                         Fortune taxes, AI GDP dividends, and wealth taxes close the rest. That's audit check A8.</p>
@@ -375,11 +382,12 @@ public class PhenomenalCaseReporter {
                 </html>
                 """.formatted(
                 audit.passed(), audit.checks().size(),
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024(), fmt(ctx.m.netProductivityGain()),
+                CaseNarrative.SALARY_TARGET,
+                ctx.m.perCapitaNetGain(),
                 fmt(ctx.m.netProductivityGain()),
-                ctx.m.humanToAiRatio(),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                fmt(ctx.actualCumulative),
-                fmt(ctx.h2024.inputs().topAiFortuneStock()),
+                ctx.north.perCapitaIfFullyShared2053(),
+                ctx.firstSurplusYear,
                 fmt(ctx.m.netProductivityGain()),
                 ctx.pessimistic.humanToAiRatio2024(),
                 cumulativeSvg,
@@ -391,6 +399,8 @@ public class PhenomenalCaseReporter {
                 poolPct,
                 ctx.firstSurplusYear,
                 fmt(ctx.concentrationGap),
+                fmt(ctx.north.annualProgramCost()), ctx.north.gdpMultipleRequired(),
+                ctx.north.poolCoversPctOfSalaryDividend2024(),
                 poolPct,
                 ctx.pessimistic.humanToAiRatio2024(),
                 audit.checks().size());
@@ -701,7 +711,8 @@ public class PhenomenalCaseReporter {
             int firstSurplusYear,
             double concentrationGap,
             StressTestRunner.StressResult pessimistic,
-            List<ProgramComparisonAnalyzer.Comparison> comparisons
+            List<ProgramComparisonAnalyzer.Comparison> comparisons,
+            NorthStarSalaryAnalyzer.Analysis north
     ) {}
 
     private static HistoricalYearResult findHist(List<HistoricalYearResult> history, int year) {

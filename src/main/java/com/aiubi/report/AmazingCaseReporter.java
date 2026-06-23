@@ -4,6 +4,7 @@ import com.aiubi.data.USBaseline2024;
 import com.aiubi.historical.HistoricalBackcastEngine;
 import com.aiubi.historical.HistoricalYearResult;
 import com.aiubi.justification.FundingStackAnalyzer;
+import com.aiubi.justification.NorthStarSalaryAnalyzer;
 import com.aiubi.justification.UbiJustificationMeasures;
 import com.aiubi.model.MacroState;
 import com.aiubi.simulation.ScenarioLoader;
@@ -52,48 +53,58 @@ public class AmazingCaseReporter {
                 new ScenarioLoader().load(Paths.get("scenarios/freedom-dividend.json"))).run();
 
         return new CaseContext(h2024, h2020, m, actualCumulative, funding,
-                SimulationEngine.firstSustainableYear(freedom));
+                SimulationEngine.firstSustainableYear(freedom),
+                new NorthStarSalaryAnalyzer().analyze());
     }
 
     private void writeStartHere(Path path, CaseContext ctx, CaseAuditValidator.AuditReport audit) throws IOException {
         StringBuilder sb = new StringBuilder();
-        sb.append("# AI-Funded UBI — Start Here\n\n");
-        sb.append("> **AI does a trillion dollars of work per year at one-twelfth the cost of humans.**\n");
-        sb.append("> That gap is **$1.6 trillion annually** — audited, stress-tested, BEA-anchored.\n");
-        sb.append("> Equal UBI is how everyone gets a dividend from it.\n\n");
+        sb.append("# ").append(CaseNarrative.headline()).append("\n\n");
+        sb.append("> **The goal: a $250,000/year AI salary for every American** — machine-economy returns, shared equally.\n");
+        sb.append("> AI already saves **$1.6 trillion per year** vs. human labor. Today's audited fair share is **");
+        sb.append(String.format(Locale.US, "$%,.0f/year** — %.1f%% of the north star.\n",
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024()));
+        sb.append("> The institution is the same at every scale: capture the surplus, pay everyone equally.\n\n");
 
-        sb.append(String.format(Locale.US, "🔒 **Audit: %d/%d PASS** — [audit.md](audit.md)\n\n",
+        sb.append(String.format(Locale.US, "🔒 **Audit: %d/%d PASS** — [audit.md](audit.md) · [north-star.md](north-star.md)\n\n",
                 audit.passed(), audit.checks().size()));
 
-        sb.append("## Five numbers that change the conversation\n\n");
+        sb.append("## Five numbers that frame the $250K goal\n\n");
         sb.append("| | Number | What it means |\n");
         sb.append("|---|--------|---------------|\n");
         sb.append(String.format(Locale.US,
-                "| **1** | **%s/yr** | Net savings from AI vs. human labor (2024) |\n",
+                "| **North star** | **$%,.0f/yr** | Universal AI salary dividend target |\n", CaseNarrative.SALARY_TARGET));
+        sb.append(String.format(Locale.US,
+                "| **Today (fair share)** | **$%,.0f/yr** | Your share if 2024 savings split equally (%.1f%% of goal) |\n",
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024()));
+        sb.append(String.format(Locale.US,
+                "| **AI surplus** | **%s/yr** | Net savings vs. human labor (2024, audited) |\n",
                 fmt(ctx.m.netProductivityGain())));
         sb.append(String.format(Locale.US,
-                "| **2** | **%.0f×** | What humans would cost for the same output |\n",
-                ctx.m.humanToAiRatio()));
+                "| **First milestone** | **$12k/yr** | $1k/mo Freedom Dividend — sustainable from **%d** (sim) |\n",
+                ctx.firstSurplusYear));
         sb.append(String.format(Locale.US,
-                "| **3** | **$%.0f/mo** | Your fair share if savings were split equally |\n",
-                ctx.m.perCapitaMonthlyIfFullyShared()));
-        sb.append(String.format(Locale.US,
-                "| **4** | **%s** | Cumulative surplus since 2020 (actual years only) |\n",
-                fmt(ctx.actualCumulative)));
-        sb.append(String.format(Locale.US,
-                "| **5** | **%s** | Top AI fortunes — more than 1 year of $1k/mo UBI |\n\n",
-                fmt(ctx.h2024.inputs().topAiFortuneStock())));
+                "| **2053 projection** | **$%,.0f/yr** | Per-capita net gain if fully shared on growth path |\n\n",
+                ctx.north.perCapitaIfFullyShared2053()));
 
         sb.append("## The story in one diagram\n\n");
         sb.append("```mermaid\nflowchart LR\n");
         sb.append("  A[AI Output\\n$2T/yr] --> B{Who captures\\nthe savings?}\n");
         sb.append("  B -->|Today| C[Shareholders\\n$5.5T fortunes]\n");
-        sb.append("  B -->|AI UBI| D[Everyone\\n$409/mo fair share]\n");
+        sb.append("  B -->|AI UBI| D[Everyone\\n$250K goal]\n");
+        sb.append("  D --> M1[$12k milestone]\n");
+        sb.append("  D --> M2[$84k by 2053]\n");
         sb.append("  E[Human cost\\n$1.8T] -.->|minus| F[AI cost\\n$159B]\n");
-        sb.append("  E --> G[Net Gain\\n$1.6T = UBI pool]\n");
+        sb.append("  E --> G[Net Gain\\n$1.6T pool]\n");
         sb.append("  F --> G\n");
         sb.append("  G --> B\n");
         sb.append("```\n\n");
+
+        sb.append("## Milestones to $250K\n\n");
+        sb.append("| Stage | Per-person / year | Notes |\n");
+        sb.append("|-------|-------------------|-------|\n");
+        sb.append(CaseNarrative.milestoneLine(ctx.north, ctx.firstSurplusYear));
+        sb.append("\n\n");
 
         sb.append("## Choose your path\n\n");
         sb.append("| You are... | Read this | Time |\n");
@@ -107,15 +118,18 @@ public class AmazingCaseReporter {
 
         sb.append("## The honest bottom line\n\n");
         sb.append(String.format(Locale.US,
-                "- **Proven:** AI saves **%s/yr** vs. human labor (audit A1–A3, stress-tested to 6×)\n",
-                fmt(ctx.m.netProductivityGain())));
+                "- **North star:** $%,.0f/yr AI salary for everyone — elite-worker parity via equal dividends\n",
+                CaseNarrative.SALARY_TARGET));
         sb.append(String.format(Locale.US,
-                "- **Honest:** Savings alone fund **%.0f%%** of $1k/mo UBI — wealth taxes close the rest (audit A8)\n",
-                ctx.m.affordabilityIndex1000() * 100));
+                "- **Today:** Audited fair share **$%,.0f/yr** — pool covers **%.1f%%** of full salary-dividend cost (audit A12)\n",
+                ctx.m.perCapitaNetGain(), ctx.north.poolCoversPctOfSalaryDividend2024()));
         sb.append(String.format(Locale.US,
-                "- **Possible:** Full $1k/mo UBI sustainable from **%d** under stated policy (counterfactual sim)\n",
+                "- **Next win:** $12k/yr ($1k/mo) sustainable from **%d** with stated capture (audit A5, counterfactual)\n",
                 ctx.firstSurplusYear));
-        sb.append("- **Binding constraint:** Institutional capture — not AI capability\n\n");
+        sb.append(String.format(Locale.US,
+                "- **2053 path:** **$%,.0f/yr** per person if net gain fully shared — still **%.0f%%** of $250K\n",
+                ctx.north.perCapitaIfFullyShared2053(), ctx.north.pctOfNorthStar2053()));
+        sb.append("- **Binding constraint:** Institutional capture — not whether AI can eventually fund the goal\n\n");
 
         sb.append("---\n\n");
         sb.append("*Run `mvn exec:java -Dexec.args=\"--output results/\"` to regenerate all reports.*\n");
@@ -125,8 +139,14 @@ public class AmazingCaseReporter {
 
     private void writeOnePager(Path path, CaseContext ctx, CaseAuditValidator.AuditReport audit) throws IOException {
         StringBuilder sb = new StringBuilder();
-        sb.append("# AI-Funded Universal Basic Income — One Page\n\n");
+        sb.append("# ").append(CaseNarrative.headline()).append(" — One Page\n\n");
         sb.append(String.format(Locale.US, "*%d/%d audit checks passed · [full case](world-class-case.md)*\n\n", audit.passed(), audit.checks().size()));
+
+        sb.append("## The goal\n\n");
+        sb.append(String.format(Locale.US,
+                "**$%,.0f per year for every American** — an AI salary dividend at elite knowledge-worker scale, "
+                        + "funded by capturing machine productivity gains equally.\n\n",
+                CaseNarrative.SALARY_TARGET));
 
         sb.append("## The problem\n\n");
         sb.append("AI is displacing human labor while concentrating returns in a handful of fortunes. ");
@@ -140,10 +160,13 @@ public class AmazingCaseReporter {
         sb.append(String.format(Locale.US, "2024:     $1.80T      −      $159B      =   $1.64T/yr\n"));
         sb.append("```\n\n");
 
-        sb.append("## The scale (2024, audited)\n\n");
+        sb.append("## Where we are (2024, audited)\n\n");
         sb.append(String.format(Locale.US,
                 "| | |\n|---|---|\n| AI output | %s (7%% of GDP) |\n",
                 fmt(ctx.h2024.productivity().getAiOutputValue())));
+        sb.append(String.format(Locale.US,
+                "| Per-capita fair share | **$%,.0f/yr** (%.1f%% of $250K goal) |\n",
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024()));
         sb.append(String.format(Locale.US,
                 "| Net annual surplus | **%s** |\n", fmt(ctx.m.netProductivityGain())));
         sb.append(String.format(Locale.US,
@@ -160,8 +183,19 @@ public class AmazingCaseReporter {
                 fmt(USBaseline2024.annualCostForMonthlyUbi(1_000))));
 
         sb.append("## The solution\n\n");
-        sb.append("**Equal Universal Basic Income** — a productivity dividend, not welfare. ");
+        sb.append("**Equal AI salary dividends** — a productivity payment that scales from today's surplus to **$250K/yr**. ");
         sb.append("Like Alaska's Permanent Fund, but funded by AI instead of oil.\n\n");
+
+        sb.append("## Milestones\n\n");
+        sb.append(String.format(Locale.US,
+                "1. **$12k/yr** ($1k/mo) — achievable with stated capture from **%d**\n",
+                ctx.firstSurplusYear));
+        sb.append(String.format(Locale.US,
+                "2. **$%,.0f/yr** — projected fair share by 2053 on growth path\n",
+                ctx.north.perCapitaIfFullyShared2053()));
+        sb.append(String.format(Locale.US,
+                "3. **$%,.0f/yr** — north star (requires continued AI compounding + democratic capture)\n\n",
+                CaseNarrative.SALARY_TARGET));
 
         sb.append("## How it gets paid for\n\n");
         sb.append(String.format(Locale.US,
@@ -179,22 +213,24 @@ public class AmazingCaseReporter {
         sb.append("78% capture → **sustainable from 2026**. Same technology. Different institutions.\n\n");
 
         sb.append("---\n\n");
-        sb.append("**The surplus exists. The only question is who receives it.**\n");
+        sb.append("**The mechanism scales to $250K. The only question is whether we build it.**\n");
 
         Files.writeString(path, sb.toString());
     }
 
     private void writePitch(Path path, CaseContext ctx, CaseAuditValidator.AuditReport audit) throws IOException {
         StringBuilder sb = new StringBuilder();
-        sb.append("# AI UBI — Pitch Scripts\n\n");
+        sb.append("# ").append(CaseNarrative.headline()).append(" — Pitch Scripts\n\n");
         sb.append("*All numbers from audited simulator. Verify: [audit.md](audit.md)*\n\n");
 
         sb.append("## 30 seconds\n\n");
-        sb.append("> AI already produces **two trillion dollars** of economic value per year in the US. ");
-        sb.append("Doing the same work with humans would cost **eleven times more**. ");
-        sb.append("That **$1.6 trillion annual savings** is real — we measured it against BEA data. ");
-        sb.append("If we split it equally, that's **$409 a month** for every American. ");
-        sb.append("We don't need to wait for AGI. We need to capture the surplus that's already here.\n\n");
+        sb.append("> The goal is a **$250,000-a-year AI salary for every American** — not someday magic, but equal dividends from machine productivity. ");
+        sb.append("AI already does **two trillion dollars** of work per year at **one-twelfth** the cost of humans. ");
+        sb.append("That's **$1.6 trillion in annual savings** — audited against BEA data. ");
+        sb.append(String.format(Locale.US,
+                "Split equally today, that's **$%,.0f a year** per person — %.0f%% of the goal. ",
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024()));
+        sb.append("Start with $1,000 a month. Scale the same institution to $250K. The surplus is already here.\n\n");
 
         sb.append("## 2 minutes\n\n");
         sb.append("> Every year, AI does trillions of dollars of economically valuable work. ");
@@ -238,7 +274,10 @@ public class AmazingCaseReporter {
                   "hero_stats": [
                     {"label": "Net productivity gain (2024)", "value": "%s", "unit": "USD/yr", "status": "ESTIMATE", "audit": "A1,A7"},
                     {"label": "Human / AI cost ratio", "value": "%.1f", "unit": "x", "status": "ESTIMATE", "audit": "A3", "stress_floor": "6.0"},
-                    {"label": "Per-capita fair share", "value": "%.0f", "unit": "USD/mo", "status": "DERIVED", "audit": "A10"},
+                    {"label": "North star AI salary", "value": "250000", "unit": "USD/yr", "status": "TARGET"},
+                    {"label": "Fair share today (2024)", "value": "%.0f", "unit": "USD/yr", "status": "DERIVED", "audit": "A10"},
+                    {"label": "%% of $250K goal (2024)", "value": "%.1f", "unit": "percent", "status": "DERIVED"},
+                    {"label": "Projected fair share (2053)", "value": "%.0f", "unit": "USD/yr", "status": "PROJECTION"},
                     {"label": "Cumulative surplus 2020-2024", "value": "%s", "unit": "USD", "status": "ACTUAL", "audit": "A10"},
                     {"label": "Top AI fortunes", "value": "%s", "unit": "USD", "status": "ACTUAL"},
                     {"label": "$1k/mo UBI annual cost", "value": "%s", "unit": "USD/yr", "status": "DERIVED"},
@@ -246,11 +285,11 @@ public class AmazingCaseReporter {
                     {"label": "First sustainable year ($1k, 78%% capture)", "value": "%d", "unit": "year", "status": "COUNTERFACTUAL", "audit": "A5"}
                   ],
                   "taglines": [
+                    "$250,000 AI salary for everyone.",
                     "AI does the work. Everyone gets the dividend.",
-                    "The surplus is $1.6 trillion per year. Who keeps it?",
-                    "11x cheaper than humans. 335 million shareholders.",
-                    "Not welfare. A productivity dividend.",
-                    "The technology decided. We still choose the institution."
+                    "The surplus is $1.6 trillion per year. Scale it to $250K.",
+                    "Today: ~$5K/yr fair share today. Goal: $250K/yr.",
+                    "Not welfare. A productivity salary that compounds."
                   ],
                   "links": {
                     "start_here": "START-HERE.md",
@@ -263,7 +302,9 @@ public class AmazingCaseReporter {
                 """,
                 audit.passed(), audit.checks().size(), audit.allPassed() ? "PASS" : "FAIL",
                 fmt(ctx.m.netProductivityGain()), ctx.m.humanToAiRatio(),
-                ctx.m.perCapitaMonthlyIfFullyShared(), fmt(ctx.actualCumulative),
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024(),
+                ctx.north.perCapitaIfFullyShared2053(),
+                fmt(ctx.actualCumulative),
                 fmt(ctx.h2024.inputs().topAiFortuneStock()),
                 fmt(USBaseline2024.annualCostForMonthlyUbi(1_000)),
                 ctx.m.affordabilityIndex1000() * 100, ctx.firstSurplusYear);
@@ -276,7 +317,8 @@ public class AmazingCaseReporter {
             UbiJustificationMeasures.Snapshot m,
             double actualCumulative,
             FundingStackAnalyzer.FundingStack funding,
-            int firstSurplusYear
+            int firstSurplusYear,
+            NorthStarSalaryAnalyzer.Analysis north
     ) {}
 
     private static HistoricalYearResult findHist(List<HistoricalYearResult> history, int year) {

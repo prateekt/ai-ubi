@@ -1,24 +1,24 @@
-# AI-Funded UBI — Start Here
+# $250,000 AI Salary for Everyone
 
-> **AI does a trillion dollars of work per year at one-twelfth the cost of humans.**
-> That gap is **$1.6 trillion annually** — audited, stress-tested, BEA-anchored.
-> Equal UBI is how everyone gets a dividend from it.
+> **The goal: a $250,000/year AI salary for every American** — machine-economy returns, shared equally.
+> AI already saves **$1.6 trillion per year** vs. human labor. Today's audited fair share is **$4,903/year** — 2.0% of the north star.
+> The institution is the same at every scale: capture the surplus, pay everyone equally.
 
 📄 **[Complete brief →](brief.html)** — self-contained, print-ready, works offline. Best link to share.
 
 🌟 **[Open the interactive dashboard →](index.html)** — charts, funding stack, FAQ, full visual case.
 
-🔒 **Audit: 11/11 PASS** — [audit.md](audit.md)
+🔒 **Audit: 12/12 PASS** — [audit.md](audit.md) · [north-star.md](north-star.md)
 
-## Five numbers that change the conversation
+## Five numbers that frame the $250K goal
 
 | | Number | What it means |
 |---|--------|---------------|
-| **1** | **$1.64T/yr** | Net savings from AI vs. human labor (2024) |
-| **2** | **11×** | What humans would cost for the same output |
-| **3** | **$409/mo** | Your fair share if savings were split equally |
-| **4** | **$4.59T** | Cumulative surplus since 2020 (actual years only) |
-| **5** | **$5.50T** | Top AI fortunes — more than 1 year of $1k/mo UBI |
+| **North star** | **$250,000/yr** | Universal AI salary dividend target |
+| **Today (fair share)** | **$4,903/yr** | Your share if 2024 savings split equally (2.0% of goal) |
+| **AI surplus** | **$1.64T/yr** | Net savings vs. human labor (2024, audited) |
+| **First milestone** | **$12k/yr** | $1k/mo Freedom Dividend — sustainable from **2026** (sim) |
+| **2053 projection** | **$77,124/yr** | Per-capita net gain if fully shared on growth path |
 
 ## The story in one diagram
 
@@ -26,12 +26,22 @@
 flowchart LR
   A[AI Output\n$2T/yr] --> B{Who captures\nthe savings?}
   B -->|Today| C[Shareholders\n$5.5T fortunes]
-  B -->|AI UBI| D[Everyone\n$409/mo fair share]
+  B -->|AI UBI| D[Everyone\n$250K goal]
+  D --> M1[$12k milestone]
+  D --> M2[$84k by 2053]
   E[Human cost\n$1.8T] -.->|minus| F[AI cost\n$159B]
-  E --> G[Net Gain\n$1.6T = UBI pool]
+  E --> G[Net Gain\n$1.6T pool]
   F --> G
   G --> B
 ```
+
+## Milestones to $250K
+
+| Stage | Per-person / year | Notes |
+|-------|-------------------|-------|
+| **Near-term** | **$12k/yr** ($1k/mo) | Sustainable from **2026** (counterfactual) |
+| **2053 path** | **$77,124/yr** | If 2024–2053 net gain fully shared (projection) |
+| **North star** | **$250,000/yr** | Requires ~**3.0× GDP** in annual outlay — horizon goal (audit A12) |
 
 ## Choose your path
 
@@ -50,10 +60,11 @@ flowchart LR
 
 ## The honest bottom line
 
-- **Proven:** AI saves **$1.64T/yr** vs. human labor (audit A1–A3, stress-tested to 6×)
-- **Honest:** Savings alone fund **40%** of $1k/mo UBI — wealth taxes close the rest (audit A8)
-- **Possible:** Full $1k/mo UBI sustainable from **2026** under stated policy (counterfactual sim)
-- **Binding constraint:** Institutional capture — not AI capability
+- **North star:** $250,000/yr AI salary for everyone — elite-worker parity via equal dividends
+- **Today:** Audited fair share **$4,903/yr** — pool covers **1.9%** of full salary-dividend cost (audit A12)
+- **Next win:** $12k/yr ($1k/mo) sustainable from **2026** with stated capture (audit A5, counterfactual)
+- **2053 path:** **$77,124/yr** per person if net gain fully shared — still **31%** of $250K
+- **Binding constraint:** Institutional capture — not whether AI can eventually fund the goal
 
 ---
 

@@ -26,6 +26,10 @@ public final class USBaseline2024 {
     public static final double UBI_ANCHOR_HIGH = 24_000.0;     // $2,000/mo
     public static final double UBI_ANCHOR_LUXURY = 36_000.0;   // $3,000/mo
 
+    /** North-star target: $250,000/yr universal AI salary dividend (elite knowledge-worker parity). */
+    public static final double UBI_ANNUAL_SALARY_TARGET = 250_000.0;
+    public static final double UBI_MONTHLY_SALARY_TARGET = UBI_ANNUAL_SALARY_TARGET / 12.0;
+
     /** Monthly UBI equivalents for scenario design. */
     public static final double UBI_MONTHLY_FLOOR = 500.0;
     public static final double UBI_MONTHLY_FREEDOM_DIVIDEND = 1_000.0;
@@ -127,6 +131,11 @@ public final class USBaseline2024 {
      */
     public static double modestUbiAnnualCost() {
         return POPULATION * UBI_ANCHOR_LOW * (1.0 + DEFAULT_ADMIN_OVERHEAD);
+    }
+
+    /** Annual cost of $250k/yr AI salary dividend for all residents (~$86T at 2024 population). */
+    public static double salaryDividendAnnualCost() {
+        return annualCostForMonthlyUbi(UBI_MONTHLY_SALARY_TARGET);
     }
 
     /** AI-attributed household wealth stock given GDP and penetration. */

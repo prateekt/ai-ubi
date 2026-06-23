@@ -1,25 +1,32 @@
-# Executive Summary
+# Executive Summary — $250K AI Salary for Everyone
 
-*11/11 audit checks passed · [brief.html](brief.html) · [audit](audit.md)*
+*12/12 audit checks passed · [north-star.md](north-star.md) · [brief.html](brief.html)*
 
-## Situation
+## North star
 
-Artificial intelligence now performs economically valuable work at roughly **one-eleventh the cost of human labor**. In 2024, AI-mediated output reached **$2.04T** while the equivalent human labor would cost **$1.80T**. The net productivity gain — **$1.64T annually** — is the largest measurable labor-cost arbitrage in the US economy. Since 2020, cumulative surplus in actual-data years alone is **$4.59T**. Top AI-linked fortunes reached **$5.50T** — exceeding one full year of universal $1,000/month payments.
+**$250,000 per year for every American** — universal AI salary dividends at elite knowledge-worker parity, funded by equal capture of machine productivity gains.
+
+## Situation (2024, audited)
+
+AI performs economically valuable work at **~11× lower cost** than humans. Net productivity surplus: **$1.64T/yr**. Per-capita fair share if split equally today: **$4,903/yr** — **2.0%** of the $250K goal. Top AI fortunes: **$5.50T**.
 
 ## Proposal
 
-Establish **equal Universal Basic Income** as a productivity dividend: every resident receives an equal share of AI cost savings, analogous to Alaska's Permanent Fund but funded by machine productivity rather than oil. The per-capita fair share today is **$409/month**. This is not means-tested welfare; it is institutional recognition that AI displaces labor while concentrating returns.
+Build a **scaling dividend institution**: start with **$12k/yr** ($1k/mo Freedom Dividend, sustainable from **2026** in simulation), compound toward **$250K/yr** as AI output grows. Same mechanism at every tier — not welfare, a productivity salary.
 
 ## Fiscal reality (honest)
 
-The productivity pool alone covers **40%** of a $1,000/month UBI (**$4.14T/yr** total cost). Fortune stock taxes, AI GDP dividends, and wealth taxes close the remainder under the modeled Freedom Dividend scenario. Full $1k/mo sustainability from **2026** is a **counterfactual simulation** at 78% capture — not proven policy. Under 10% capture, the same AI growth produces a **$118.45T** cumulative deficit. **The binding constraint is institutional capture, not technological capability.**
+- **$250K for all** costs **$86.24T/yr** (~3.0× GDP) — not achievable in 2024 (audit A12)
+- **Today's pool** covers **1.9%** of full salary-dividend cost; **40%** of $12k milestone
+- **2053 projection:** **$77,124/yr** per person if net gain fully shared (~31% of $250K)
+- **Binding constraint:** capture, not AI capability
 
 ## Recommendation
 
-1. Publish an official **AI GDP satellite account** to track output vs. human cost.
-2. Pilot state-level productivity dividends (Alaska model at national scale).
-3. Design capture mechanisms before fortunes compound further — the window is now.
+1. Adopt **$250K AI salary** as explicit north-star policy goal
+2. Launch **$12k/yr milestone** with wealth capture (Freedom Dividend model)
+3. Publish **AI GDP satellite account** to track progress toward the goal
 
 ---
 
-*Full case: [world-class-case.md](world-class-case.md) · Present: [slides.md](slides.md) · Share: [share.md](share.md)*
+*[slides.md](slides.md) · [share.md](share.md) · [world-class-case.md](world-class-case.md)*

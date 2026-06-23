@@ -47,6 +47,7 @@ public class CaseAuditValidator {
         checks.add(checkStrongCaptureLabeledCounterfactual());
         checks.add(checkActualOnlyCumulative());
         checks.add(checkRevenueExceedsProductivityPool());
+        checks.add(checkNorthStarExceedsCurrentGdp());
 
         int passed = (int) checks.stream().filter(AuditCheck::passed).count();
         return new AuditReport(checks, passed, checks.size() - passed, passed == checks.size());
@@ -176,5 +177,14 @@ public class CaseAuditValidator {
         boolean ok = revenue > pool;
         return new AuditCheck("A11", "Policy revenue includes wealth taxes beyond productivity pool",
                 ok, String.format("2026 revenue=%.0f pool=%.0f", revenue, pool));
+    }
+
+    /** Honesty: $250k/yr dividend for all exceeds current GDP — north star is a horizon goal. */
+    private AuditCheck checkNorthStarExceedsCurrentGdp() {
+        double cost = USBaseline2024.salaryDividendAnnualCost();
+        boolean ok = cost > USBaseline2024.GDP_NOMINAL;
+        return new AuditCheck("A12", "$250k/yr AI salary dividend cost exceeds 2024 GDP (horizon target)",
+                ok, String.format("salary dividend=%.0f gdp=%.0f multiple=%.1fx",
+                        cost, USBaseline2024.GDP_NOMINAL, cost / USBaseline2024.GDP_NOMINAL));
     }
 }

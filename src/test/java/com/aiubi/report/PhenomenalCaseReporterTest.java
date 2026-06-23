@@ -22,7 +22,7 @@ class PhenomenalCaseReporterTest {
         assertTrue(Files.exists(dir.resolve("chart-data.json")));
 
         String html = Files.readString(dir.resolve("index.html"));
-        assertTrue(html.contains("Trillion</span> Question"));
+        assertTrue(html.contains("$250K</span> AI Salary"));
         assertTrue(html.contains("audit checks passed"));
         assertTrue(html.contains("<svg"));
 

@@ -2,7 +2,7 @@
 
 Internal consistency checks for the AI-UBI public case. **All checks must pass** before citing headline numbers externally.
 
-## Summary: 11 / 11 passed — **AUDIT PASSED**
+## Summary: 12 / 12 passed — **AUDIT PASSED**
 
 | ID | Check | Status | Detail |
 |----|-------|--------|--------|
@@ -17,6 +17,7 @@ Internal consistency checks for the AI-UBI public case. **All checks must pass**
 | A9 | Strong-capture revenue is policy counterfactual (>> moderate) | PASS | moderate=328816133387 strong=4836167750544 |
 | A10 | 2020–2024 actual-only cumulative net gain in expected range | PASS | actual cumulative=4591065505874 |
 | A11 | Policy revenue includes wealth taxes beyond productivity pool | PASS | 2026 revenue=4543469586548 pool=1961284235010 |
+| A12 | $250k/yr AI salary dividend cost exceeds 2024 GDP (horizon target) | PASS | salary dividend=86240585462500 gdp=28780000000000 multiple=3.0x |
 
 ## What these checks guarantee
 

@@ -27,6 +27,8 @@ public final class UbiJustificationMeasures {
             double affordabilityIndex1000,
             double affordabilityIndex2000,
             double affordabilityIndex3000,
+            double affordabilityIndex250k,
+            double pctOfSalaryTarget,
             double fortuneYearsOfUbi1000,
             double povertyThresholdCoverage,
             double medianIncomeBoostPct,
@@ -54,6 +56,7 @@ public final class UbiJustificationMeasures {
         double cost1000 = USBaseline2024.annualCostForMonthlyUbi(USBaseline2024.UBI_MONTHLY_FREEDOM_DIVIDEND);
         double cost2000 = USBaseline2024.annualCostForMonthlyUbi(USBaseline2024.UBI_MONTHLY_LIVING_WAGE);
         double cost3000 = USBaseline2024.annualCostForMonthlyUbi(USBaseline2024.UBI_MONTHLY_HIGH);
+        double cost250k = USBaseline2024.salaryDividendAnnualCost();
 
         double displacedAnnualCost = displacedFteMillions * 1_000_000
                 * (gdp * USBaseline2024.LABOR_SHARE_OF_INCOME / (160_000_000))
@@ -75,6 +78,9 @@ public final class UbiJustificationMeasures {
                 cost1000 > 0 ? netGain / cost1000 : 0,
                 cost2000 > 0 ? netGain / cost2000 : 0,
                 cost3000 > 0 ? netGain / cost3000 : 0,
+                cost250k > 0 ? netGain / cost250k : 0,
+                USBaseline2024.UBI_ANNUAL_SALARY_TARGET > 0
+                        ? perCapita / USBaseline2024.UBI_ANNUAL_SALARY_TARGET * 100 : 0,
                 cost1000 > 0 ? topAiFortuneStock / cost1000 : 0,
                 USBaseline2024.POVERTY_THRESHOLD_INDIVIDUAL > 0
                         ? perCapita / USBaseline2024.POVERTY_THRESHOLD_INDIVIDUAL * 100 : 0,

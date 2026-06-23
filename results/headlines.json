@@ -1,12 +1,15 @@
 {
   "generated": "ai-ubi-simulator",
-  "audit_passed": 11,
-  "audit_total": 11,
+  "audit_passed": 12,
+  "audit_total": 12,
   "audit_status": "PASS",
   "hero_stats": [
     {"label": "Net productivity gain (2024)", "value": "$1.64T", "unit": "USD/yr", "status": "ESTIMATE", "audit": "A1,A7"},
     {"label": "Human / AI cost ratio", "value": "11.3", "unit": "x", "status": "ESTIMATE", "audit": "A3", "stress_floor": "6.0"},
-    {"label": "Per-capita fair share", "value": "409", "unit": "USD/mo", "status": "DERIVED", "audit": "A10"},
+    {"label": "North star AI salary", "value": "250000", "unit": "USD/yr", "status": "TARGET"},
+    {"label": "Fair share today (2024)", "value": "4903", "unit": "USD/yr", "status": "DERIVED", "audit": "A10"},
+    {"label": "% of $250K goal (2024)", "value": "2.0", "unit": "percent", "status": "DERIVED"},
+    {"label": "Projected fair share (2053)", "value": "77124", "unit": "USD/yr", "status": "PROJECTION"},
     {"label": "Cumulative surplus 2020-2024", "value": "$4.59T", "unit": "USD", "status": "ACTUAL", "audit": "A10"},
     {"label": "Top AI fortunes", "value": "$5.50T", "unit": "USD", "status": "ACTUAL"},
     {"label": "$1k/mo UBI annual cost", "value": "$4.14T", "unit": "USD/yr", "status": "DERIVED"},
@@ -14,11 +17,11 @@
     {"label": "First sustainable year ($1k, 78% capture)", "value": "2026", "unit": "year", "status": "COUNTERFACTUAL", "audit": "A5"}
   ],
   "taglines": [
+    "$250,000 AI salary for everyone.",
     "AI does the work. Everyone gets the dividend.",
-    "The surplus is $1.6 trillion per year. Who keeps it?",
-    "11x cheaper than humans. 335 million shareholders.",
-    "Not welfare. A productivity dividend.",
-    "The technology decided. We still choose the institution."
+    "The surplus is $1.6 trillion per year. Scale it to $250K.",
+    "Today: ~$5K/yr fair share today. Goal: $250K/yr.",
+    "Not welfare. A productivity salary that compounds."
   ],
   "links": {
     "start_here": "START-HERE.md",

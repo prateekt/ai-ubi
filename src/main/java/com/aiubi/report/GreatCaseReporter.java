@@ -4,7 +4,7 @@ import com.aiubi.data.USBaseline2024;
 import com.aiubi.historical.HistoricalBackcastEngine;
 import com.aiubi.historical.HistoricalYearResult;
 import com.aiubi.justification.FundingStackAnalyzer;
-import com.aiubi.justification.ProgramComparisonAnalyzer;
+import com.aiubi.justification.NorthStarSalaryAnalyzer;
 import com.aiubi.justification.StressTestRunner;
 import com.aiubi.justification.UbiJustificationMeasures;
 import com.aiubi.model.MacroState;
@@ -34,6 +34,7 @@ public class GreatCaseReporter {
         writeExecutiveSummary(outputDir.resolve("executive-summary.md"), ctx, audit);
         writeSlides(outputDir.resolve("slides.md"), ctx, audit);
         writeShareKit(outputDir.resolve("share.md"), ctx);
+        writeNorthStar(outputDir.resolve("north-star.md"), ctx, audit);
         enhanceStartHere(outputDir.resolve("START-HERE.md"));
     }
 
@@ -64,20 +65,23 @@ public class GreatCaseReporter {
         return new GreatContext(historical, h2024, m, actualCumulative, funding,
                 SimulationEngine.firstSustainableYear(freedom),
                 SimulationEngine.cumulativeFiscalGap(failure),
-                pessimistic);
+                pessimistic,
+                new NorthStarSalaryAnalyzer().analyze());
     }
 
     private void writeBriefHtml(Path path, GreatContext ctx, CaseAuditValidator.AuditReport audit)
             throws IOException {
         String pitch30 = String.format(Locale.US,
-                "AI already produces %s of economic value per year in the US. "
-                        + "Doing the same work with humans would cost %.0f times more. "
-                        + "That %s annual savings is real — measured against BEA data. "
-                        + "If we split it equally, that's $%.0f a month for every American.",
+                "The goal is a $250,000-a-year AI salary for every American — equal dividends from machine productivity. "
+                        + "AI already produces %s of economic value per year at %.0fx human cost. "
+                        + "That's %s in annual savings — audited against BEA data. "
+                        + "Split equally today: $%,.0f per person per year — %.0f%% of the goal. "
+                        + "Start with $12k. Scale the same institution to $250K.",
                 fmt(ctx.h2024.productivity().getAiOutputValue()),
                 ctx.m.humanToAiRatio(),
                 fmt(ctx.m.netProductivityGain()),
-                ctx.m.perCapitaMonthlyIfFullyShared());
+                ctx.m.perCapitaNetGain(),
+                ctx.north.pctOfNorthStar2024());
 
         String html = """
                 <!DOCTYPE html>
@@ -85,8 +89,8 @@ public class GreatCaseReporter {
                 <head>
                   <meta charset="UTF-8">
                   <meta name="viewport" content="width=device-width, initial-scale=1">
-                  <meta name="description" content="AI saves $1.6T/yr vs human labor. Audited case for equal UBI as a productivity dividend.">
-                  <title>AI-Funded UBI — The Complete Brief</title>
+                  <meta name="description" content="$250K AI salary for everyone — audited path from today's $1.6T/yr machine surplus.">
+                  <title>$250,000 AI Salary for Everyone</title>
                   <style>
                     :root {
                       --ink: #0f172a; --muted: #475569; --accent: #0d9488;
@@ -195,18 +199,25 @@ public class GreatCaseReporter {
                 </head>
                 <body>
                   <article class="page">
-                    <div class="kicker">Productivity Dividend · Audited Case</div>
-                    <h1>AI-Funded Universal Basic Income</h1>
+                    <div class="kicker">North Star · Audited Path</div>
+                    <h1>$250,000 AI Salary for Everyone</h1>
                     <div class="badge">✓ %d/%d audit checks passed</div>
-                    <p class="deck">AI does trillions of dollars of work at a fraction of human cost.
-                    That surplus is measurable today. Equal UBI returns it to everyone — not only shareholders.</p>
+                    <p class="deck">The goal: a universal <strong>$250K/year</strong> AI salary dividend — elite-worker parity from machine productivity.
+                    Today's audited fair share is <strong>$%,.0f/year</strong> (%.1f%% of target). Same institution at every scale.</p>
 
                     <div class="stats">
-                      <div class="stat"><strong>%s/yr</strong><span>Net AI savings (2024)</span></div>
-                      <div class="stat"><strong>%.0f×</strong><span>Human cost for same output</span></div>
-                      <div class="stat"><strong>$%.0f/mo</strong><span>Per-person fair share</span></div>
-                      <div class="stat"><strong>%s</strong><span>Surplus since 2020 (actual)</span></div>
+                      <div class="stat"><strong>$%,.0f/yr</strong><span>North star target</span></div>
+                      <div class="stat"><strong>$%,.0f/yr</strong><span>Fair share today (2024)</span></div>
+                      <div class="stat"><strong>%s/yr</strong><span>AI surplus pool (2024)</span></div>
+                      <div class="stat"><strong>$%,.0f/yr</strong><span>Projected fair share (2053)</span></div>
                     </div>
+
+                    <h2>Milestones to $250K</h2>
+                    <ul>
+                      <li><strong>$12k/yr</strong> — $1k/mo Freedom Dividend, sustainable from <strong>%d</strong> (sim)</li>
+                      <li><strong>$%,.0f/yr</strong> — projected per-capita net gain by 2053 if fully shared</li>
+                      <li><strong>$%,.0f/yr</strong> — north star (~%.1f× current GDP in annual outlay; audit A12)</li>
+                    </ul>
 
                     <h2>The discovery</h2>
                     <p>AI does not merely add to GDP — it replaces expensive human labor with cheap machine labor. The gap is the UBI pool:</p>
@@ -234,13 +245,14 @@ public class GreatCaseReporter {
 
                     <h2>What we will not claim</h2>
                     <ul>
-                      <li>That productivity savings alone pay for $1k/mo UBI (they cover ~%.0f%%)</li>
-                      <li>That Freedom Dividend sustainability is proven policy — it is a labeled counterfactual</li>
+                      <li>That we can pay $250K/yr tomorrow — today's pool covers ~%.1f%% of that cost (audit A12)</li>
+                      <li>That $12k/yr sustainability is proven policy — it is a labeled counterfactual</li>
                       <li>That AI output estimates are exact — they are BEA-anchored estimates with stress floors</li>
                     </ul>
 
                     <nav class="nav">
                       <a href="index.html">Interactive dashboard</a> ·
+                      <a href="north-star.md">North star analysis</a> ·
                       <a href="executive-summary.md">Executive summary</a> ·
                       <a href="slides.md">Slide deck</a> ·
                       <a href="faq.md">FAQ</a> ·
@@ -252,10 +264,15 @@ public class GreatCaseReporter {
                 </html>
                 """.formatted(
                 audit.passed(), audit.checks().size(),
+                ctx.m.perCapitaNetGain(), ctx.north.pctOfNorthStar2024(),
+                CaseNarrative.SALARY_TARGET,
+                ctx.m.perCapitaNetGain(),
                 fmt(ctx.m.netProductivityGain()),
-                ctx.m.humanToAiRatio(),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                fmt(ctx.actualCumulative),
+                ctx.north.perCapitaIfFullyShared2053(),
+                ctx.firstSurplusYear,
+                ctx.north.perCapitaIfFullyShared2053(),
+                CaseNarrative.SALARY_TARGET,
+                ctx.north.gdpMultipleRequired(),
                 fmt(ctx.m.netProductivityGain()),
                 ctx.pessimistic.humanToAiRatio2024(),
                 fmt(ctx.funding.netProductivityGain()), ctx.funding.poolCoversPctOfUbi(),
@@ -264,7 +281,7 @@ public class GreatCaseReporter {
                 ctx.firstSurplusYear,
                 fmt(ctx.concentrationGap),
                 escapeHtml(pitch30),
-                ctx.m.affordabilityIndex1000() * 100);
+                ctx.north.poolCoversPctOfSalaryDividend2024());
 
         Files.writeString(path, html);
     }
@@ -313,237 +330,235 @@ public class GreatCaseReporter {
     private void writeExecutiveSummary(Path path, GreatContext ctx, CaseAuditValidator.AuditReport audit)
             throws IOException {
         String content = String.format(Locale.US, """
-                # Executive Summary
+                # Executive Summary — $250K AI Salary for Everyone
 
-                *%d/%d audit checks passed · [brief.html](brief.html) · [audit](audit.md)*
+                *%d/%d audit checks passed · [north-star.md](north-star.md) · [brief.html](brief.html)*
 
-                ## Situation
+                ## North star
 
-                Artificial intelligence now performs economically valuable work at roughly **one-eleventh the cost of human labor**. In 2024, AI-mediated output reached **%s** while the equivalent human labor would cost **%s**. The net productivity gain — **%s annually** — is the largest measurable labor-cost arbitrage in the US economy. Since 2020, cumulative surplus in actual-data years alone is **%s**. Top AI-linked fortunes reached **%s** — exceeding one full year of universal $1,000/month payments.
+                **$%,.0f per year for every American** — universal AI salary dividends at elite knowledge-worker parity, funded by equal capture of machine productivity gains.
+
+                ## Situation (2024, audited)
+
+                AI performs economically valuable work at **~11× lower cost** than humans. Net productivity surplus: **%s/yr**. Per-capita fair share if split equally today: **$%,.0f/yr** — **%.1f%%** of the $250K goal. Top AI fortunes: **%s**.
 
                 ## Proposal
 
-                Establish **equal Universal Basic Income** as a productivity dividend: every resident receives an equal share of AI cost savings, analogous to Alaska's Permanent Fund but funded by machine productivity rather than oil. The per-capita fair share today is **$%.0f/month**. This is not means-tested welfare; it is institutional recognition that AI displaces labor while concentrating returns.
+                Build a **scaling dividend institution**: start with **$12k/yr** ($1k/mo Freedom Dividend, sustainable from **%d** in simulation), compound toward **$250K/yr** as AI output grows. Same mechanism at every tier — not welfare, a productivity salary.
 
                 ## Fiscal reality (honest)
 
-                The productivity pool alone covers **%.0f%%** of a $1,000/month UBI (**%s/yr** total cost). Fortune stock taxes, AI GDP dividends, and wealth taxes close the remainder under the modeled Freedom Dividend scenario. Full $1k/mo sustainability from **%d** is a **counterfactual simulation** at 78%% capture — not proven policy. Under 10%% capture, the same AI growth produces a **%s** cumulative deficit. **The binding constraint is institutional capture, not technological capability.**
+                - **$250K for all** costs **%s/yr** (~%.1f× GDP) — not achievable in 2024 (audit A12)
+                - **Today's pool** covers **%.1f%%** of full salary-dividend cost; **%.0f%%** of $12k milestone
+                - **2053 projection:** **$%,.0f/yr** per person if net gain fully shared (~%.0f%% of $250K)
+                - **Binding constraint:** capture, not AI capability
 
                 ## Recommendation
 
-                1. Publish an official **AI GDP satellite account** to track output vs. human cost.
-                2. Pilot state-level productivity dividends (Alaska model at national scale).
-                3. Design capture mechanisms before fortunes compound further — the window is now.
+                1. Adopt **$250K AI salary** as explicit north-star policy goal
+                2. Launch **$12k/yr milestone** with wealth capture (Freedom Dividend model)
+                3. Publish **AI GDP satellite account** to track progress toward the goal
 
                 ---
 
-                *Full case: [world-class-case.md](world-class-case.md) · Present: [slides.md](slides.md) · Share: [share.md](share.md)*
+                *[slides.md](slides.md) · [share.md](share.md) · [world-class-case.md](world-class-case.md)*
                 """,
                 audit.passed(), audit.checks().size(),
-                fmt(ctx.h2024.productivity().getAiOutputValue()),
-                fmt(ctx.h2024.productivity().getHumanLaborCostEquivalent()),
+                CaseNarrative.SALARY_TARGET,
                 fmt(ctx.m.netProductivityGain()),
-                fmt(ctx.actualCumulative),
+                ctx.m.perCapitaNetGain(),
+                ctx.north.pctOfNorthStar2024(),
                 fmt(ctx.h2024.inputs().topAiFortuneStock()),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                ctx.m.affordabilityIndex1000() * 100,
-                fmt(USBaseline2024.annualCostForMonthlyUbi(1_000)),
                 ctx.firstSurplusYear,
-                fmt(ctx.concentrationGap));
+                fmt(ctx.north.annualProgramCost()),
+                ctx.north.gdpMultipleRequired(),
+                ctx.north.poolCoversPctOfSalaryDividend2024(),
+                ctx.m.affordabilityIndex1000() * 100,
+                ctx.north.perCapitaIfFullyShared2053(),
+                ctx.north.pctOfNorthStar2053());
 
         Files.writeString(path, content);
     }
 
     private void writeSlides(Path path, GreatContext ctx, CaseAuditValidator.AuditReport audit) throws IOException {
         String content = String.format(Locale.US, """
-                # AI-Funded UBI — Slide Deck (10 slides)
+                # $250K AI Salary — Slide Deck (10 slides)
 
-                *Speaker notes included · Data: [headlines.json](headlines.json) · %d/%d audit PASS*
+                *Speaker notes included · [north-star.md](north-star.md) · %d/%d audit PASS*
 
                 ---
 
                 ## Slide 1 — Title
 
-                **AI does the work. Everyone gets the dividend.**
+                **$250,000 AI Salary for Everyone**
 
-                The $1.6 Trillion Case for Equal UBI
+                Machine productivity. Equal dividends. Elite-scale returns for all.
 
-                *Speaker:* Open with the question: "Who keeps the savings when machines do human work for 1/11th the cost?"
-
-                ---
-
-                ## Slide 2 — The hook
-
-                | Today | |
-                |-------|---|
-                | AI output (2024) | %s |
-                | Human cost for same work | %s |
-                | **Net savings** | **%s/yr** |
-
-                *Speaker:* This is not future hype. BEA-anchored, audited, stress-tested.
+                *Speaker:* "The goal isn't $500/month. It's a $250K/year AI salary for every American — and here's the audited path."
 
                 ---
 
-                ## Slide 3 — The ratio
+                ## Slide 2 — The north star
+
+                | | |
+                |--|--|
+                | **Goal** | **$%,.0f / year** per person |
+                | **Today (fair share)** | **$%,.0f / year** (%.1f%% of goal) |
+                | **AI surplus pool** | **%s / year** |
+
+                ---
+
+                ## Slide 3 — The engine
 
                 # **%.0f×**
 
-                Humans cost eleven times more for the same economically valuable output.
-
-                Stress floor (worst case): **%.1f×** — still positive.
+                Humans cost eleven times more for the same output. That gap funds the dividend — at every scale.
 
                 ---
 
-                ## Slide 4 — Your fair share
+                ## Slide 4 — Milestones
 
-                # **$%.0f / month**
-
-                If we split 2024 savings equally among 335 million Americans.
-
-                Cumulative since 2020 (actual years): **%s**
+                | Stage | Amount | When |
+                |-------|--------|------|
+                | Today | $%,.0f/yr | 2024 audited |
+                | Near-term | $12,000/yr | From **%d** (sim) |
+                | 2053 path | $%,.0f/yr | Projection |
+                | **North star** | **$250,000/yr** | Horizon |
 
                 ---
 
-                ## Slide 5 — Where the money went
+                ## Slide 5 — Honest math
 
-                Top AI fortunes (2024): **%s**
+                Full $250K program: **%s/yr** (~%.1f× GDP)
 
-                > More than one full year of $1,000/month UBI for every American (~%s/yr).
+                Today's pool covers: **%.1f%%**
 
-                *Speaker:* The surplus exists. The question is capture.
+                We say this out loud. Audit A12.
 
                 ---
 
                 ## Slide 6 — Not welfare
 
-                **Productivity dividend** — Alaska Permanent Fund model
+                **AI salary dividend** — Alaska Permanent Fund at scale
 
-                - Oil royalties → every Alaskan
-                - AI savings → every American
-
-                "Not welfare. A dividend from a shared technological windfall."
+                $12k now → $250K as AI compounds
 
                 ---
 
-                ## Slide 7 — Honest funding (we don't oversell)
+                ## Slide 7 — Funding $12k (first win)
 
                 | Source | Share of $1k/mo UBI |
                 |--------|---------------------|
                 | Productivity pool | %.0f%% |
-                | Fortune + GDP + wealth taxes | %.0f%% |
-
-                We say this out loud. Audit check A8 requires it.
+                | Wealth + GDP taxes | %.0f%% |
 
                 ---
 
                 ## Slide 8 — The fork
 
-                | Capture rate | Outcome |
-                |--------------|---------|
-                | **78%%** | $1k/mo sustainable from **%d** |
-                | **10%%** | **%s** cumulative deficit |
+                | Capture | Outcome |
+                |---------|---------|
+                | **78%%** | $12k/yr from **%d** |
+                | **10%%** | **%s** deficit |
 
-                Same AI. Different institutions.
+                Same AI. Same path to $250K — or trillionaire fortunes.
 
                 ---
 
                 ## Slide 9 — What to do
 
-                1. AI GDP satellite account
-                2. Sovereign productivity fund
-                3. State pilots now
-
-                *Speaker:* The technology decided. We still choose the institution.
+                1. Name **$250K** as the policy north star
+                2. Launch **$12k** milestone now
+                3. Track progress via AI GDP account
 
                 ---
 
                 ## Slide 10 — Close
 
-                **The surplus is $1.6 trillion per year.**
+                **Goal: $250,000 a year. For everyone.**
 
-                **Who keeps it?**
+                **Today: $%,.0f. The mechanism scales.**
 
-                [brief.html](brief.html) · [audit.md](audit.md) · github.com/ai-ubi
-
-                *Speaker:* Leave one number on screen: **$%.0f/month** — their fair share.
+                [brief.html](brief.html) · [north-star.md](north-star.md)
 
                 """,
                 audit.passed(), audit.checks().size(),
-                fmt(ctx.h2024.productivity().getAiOutputValue()),
-                fmt(ctx.h2024.productivity().getHumanLaborCostEquivalent()),
+                CaseNarrative.SALARY_TARGET,
+                ctx.m.perCapitaNetGain(),
+                ctx.north.pctOfNorthStar2024(),
                 fmt(ctx.m.netProductivityGain()),
                 ctx.m.humanToAiRatio(),
-                ctx.pessimistic.humanToAiRatio2024(),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                fmt(ctx.actualCumulative),
-                fmt(ctx.h2024.inputs().topAiFortuneStock()),
-                fmt(USBaseline2024.annualCostForMonthlyUbi(1_000)),
+                ctx.m.perCapitaNetGain(),
+                ctx.firstSurplusYear,
+                ctx.north.perCapitaIfFullyShared2053(),
+                fmt(ctx.north.annualProgramCost()),
+                ctx.north.gdpMultipleRequired(),
+                ctx.north.poolCoversPctOfSalaryDividend2024(),
                 ctx.funding.poolCoversPctOfUbi(),
                 100 - ctx.funding.poolCoversPctOfUbi(),
                 ctx.firstSurplusYear,
                 fmt(ctx.concentrationGap),
-                ctx.m.perCapitaMonthlyIfFullyShared());
+                ctx.m.perCapitaNetGain());
 
         Files.writeString(path, content);
     }
 
     private void writeShareKit(Path path, GreatContext ctx) throws IOException {
         String content = String.format(Locale.US, """
-                # Share Kit — Copy & Paste
+                # Share Kit — $250K AI Salary for Everyone
 
                 ## One-liners
 
-                - AI does the work. Everyone gets the dividend.
-                - The surplus is %s per year. Who keeps it?
-                - %.0f× cheaper than humans. 335 million shareholders.
-                - Not welfare. A productivity dividend.
-                - Your fair share: $%.0f/month — if savings were split equally.
+                - $250,000 AI salary for everyone.
+                - Goal: $250K/yr. Today: $%,.0f/yr fair share. Same institution scales.
+                - AI saves %s/yr vs. human labor — the pool that compounds to $250K.
+                - Not welfare. A productivity salary that grows with the machines.
+                - Start at $12k. Scale to $250K. Capture the surplus equally.
 
                 ## 30-second pitch (copy)
 
-                > AI already produces %s of economic value per year in the US. Doing the same work with humans would cost %.0f times more. That %s annual savings is real — measured against BEA data. If we split it equally, that's $%.0f a month for every American. We don't need to wait for AGI. We need to capture the surplus that's already here.
+                > The goal is a $250,000-a-year AI salary for every American. AI already produces %s of value at %.0fx human cost — %s in annual savings, audited against BEA data. Split equally today: $%,.0f per person per year. That's %.0f%% of the goal. Start with $12,000. Scale the same dividend institution to $250K.
 
                 ## Tweet thread (5 posts)
 
-                1/ AI does %s of work per year in the US. Humans would cost %.0f× more for the same output. That's %s/yr in measurable savings — not a forecast. Thread on why equal UBI is the institutional answer 🧵
+                1/ North star: **$250K/year AI salary for every American** — equal dividends from machine productivity. Today’s audited fair share: $%,.0f/yr. Thread 🧵
 
-                2/ Since 2020, cumulative AI-vs-human surplus (actual data years): %s. Top AI fortunes hit %s in 2024. Workers bear displacement. Shareholders keep the savings.
+                2/ AI does %s of work/yr at %.0fx human cost. Measurable surplus — not hype. The pool that funds the path from $12k to $250K.
 
-                3/ Your fair share if we split equally: $%.0f/month. This isn't welfare — it's a productivity dividend. Alaska Permanent Fund, but for AI instead of oil.
+                3/ Honest: $250K for all costs ~%s/yr (~%.1fx GDP) today. Pool covers %.1f%%. We don't oversell. **12 audit checks — all pass.**
 
-                4/ Honest math: savings alone cover %.0f%% of $1k/mo UBI. Wealth taxes close the rest. We don't oversell. 11 automated audit checks — all must pass.
+                4/ Milestones: **$12k/yr** from %d (sim) → **$%,.0f/yr** by 2053 (projection) → **$250K** north star.
 
-                5/ Same AI growth. 78%% capture → sustainable from %d. 10%% capture → %s deficit. The binding constraint is policy, not technology. Full case: [brief.html](brief.html)
+                5/ Same AI. 78%% capture → everyone climbs the ladder. 10%% capture → trillionaire fortunes. [north-star.md](north-star.md) · [brief.html](brief.html)
 
                 ## Email subject lines
 
-                - The $1.6T question: who gets the AI dividend?
-                - AI saves 11× on labor — here's the audited case for UBI
-                - Your fair share of AI: $%.0f/month (with receipts)
+                - Can everyone get a $250K AI salary? (audited answer inside)
+                - $250K/year for every American — the machine productivity case
+                - Today $%,.0f/yr. Goal $250K. Here's the math.
 
                 ## Link to share
 
-                - **Best for anyone:** [brief.html](brief.html) (self-contained, works offline)
+                - **Best for anyone:** [brief.html](brief.html)
+                - **North star analysis:** [north-star.md](north-star.md)
                 - **Best for skeptics:** [audit.md](audit.md)
-                - **Best for policymakers:** [executive-summary.md](executive-summary.md)
                 """,
+                ctx.m.perCapitaNetGain(),
                 fmt(ctx.m.netProductivityGain()),
-                ctx.m.humanToAiRatio(),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
                 fmt(ctx.h2024.productivity().getAiOutputValue()),
                 ctx.m.humanToAiRatio(),
                 fmt(ctx.m.netProductivityGain()),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                fmt(ctx.h2024.productivity().getAiOutputValue()),
-                ctx.m.humanToAiRatio(),
+                ctx.m.perCapitaNetGain(),
+                ctx.north.pctOfNorthStar2024(),
+                ctx.m.perCapitaNetGain(),
                 fmt(ctx.m.netProductivityGain()),
-                fmt(ctx.actualCumulative),
-                fmt(ctx.h2024.inputs().topAiFortuneStock()),
-                ctx.m.perCapitaMonthlyIfFullyShared(),
-                ctx.m.affordabilityIndex1000() * 100,
+                ctx.m.humanToAiRatio(),
+                fmt(ctx.north.annualProgramCost()),
+                ctx.north.gdpMultipleRequired(),
+                ctx.north.poolCoversPctOfSalaryDividend2024(),
                 ctx.firstSurplusYear,
-                fmt(ctx.concentrationGap),
-                ctx.m.perCapitaMonthlyIfFullyShared());
+                ctx.north.perCapitaIfFullyShared2053(),
+                ctx.m.perCapitaNetGain());
 
         Files.writeString(path, content);
     }
@@ -578,8 +593,77 @@ public class GreatCaseReporter {
             FundingStackAnalyzer.FundingStack funding,
             int firstSurplusYear,
             double concentrationGap,
-            StressTestRunner.StressResult pessimistic
+            StressTestRunner.StressResult pessimistic,
+            NorthStarSalaryAnalyzer.Analysis north
     ) {}
+
+    private void writeNorthStar(Path path, GreatContext ctx, CaseAuditValidator.AuditReport audit)
+            throws IOException {
+        int yearsToCost = ctx.north.yearsNetGainReachesProgramCostAt5Pct();
+        String yearsLabel = yearsToCost == Integer.MAX_VALUE ? "95+" : String.valueOf(yearsToCost);
+
+        String content = String.format(Locale.US, """
+                # The $250,000 AI Salary — North Star Analysis
+
+                *%d/%d audit checks passed · [brief.html](brief.html) · [audit](audit.md)*
+
+                ## The goal
+
+                **$%,.0f per year for every American** — universal AI salary dividends at elite knowledge-worker scale.
+
+                ## Where we are (2024, audited)
+
+                | Metric | Value |
+                |--------|-------|
+                | Per-capita fair share (pool split equally) | **$%,.0f/yr** |
+                | %% of $250K north star | **%.1f%%** |
+                | Net AI productivity surplus | **%s/yr** |
+                | Pool covers %% of full $250K program | **%.1f%%** |
+                | Annual cost of $250K for all | **%s** (~%.1f× GDP) |
+
+                ## Milestone path
+
+                | Stage | Per person / year | Status |
+                |-------|-------------------|--------|
+                | **Today** | $%,.0f | Audited (2024 backcast) |
+                | **$1k/mo UBI** | $12,000 | Sustainable from **%d** at 78%% capture (counterfactual) |
+                | **2053 projection** | $%,.0f | Net gain fully shared on growth path |
+                | **North star** | $%,.0f | Horizon goal (audit A12) |
+
+                ## Can we get there?
+
+                **Yes, in principle — not overnight.** The same dividend institution scales with AI output:
+
+                1. **Today:** Surplus is real but early — fair share ~$5K/yr.
+                2. **Near-term:** $12k/yr modeled sustainable from **%d**.
+                3. **By 2053:** Projected **$%,.0f/yr** per person (~%.0f%% of $250K).
+                4. **Beyond:** Requires continued AI compounding + democratic capture.
+
+                At 5%% annual pool growth, raw net gain alone would need **%s years** to fund a full $250K program at today's population.
+
+                ---
+
+                *[slides.md](slides.md) · [share.md](share.md) · [world-class-case.md](world-class-case.md)*
+                """,
+                audit.passed(), audit.checks().size(),
+                CaseNarrative.SALARY_TARGET,
+                ctx.m.perCapitaNetGain(),
+                ctx.north.pctOfNorthStar2024(),
+                fmt(ctx.m.netProductivityGain()),
+                ctx.north.poolCoversPctOfSalaryDividend2024(),
+                fmt(ctx.north.annualProgramCost()),
+                ctx.north.gdpMultipleRequired(),
+                ctx.m.perCapitaNetGain(),
+                ctx.firstSurplusYear,
+                ctx.north.perCapitaIfFullyShared2053(),
+                CaseNarrative.SALARY_TARGET,
+                ctx.firstSurplusYear,
+                ctx.north.perCapitaIfFullyShared2053(),
+                ctx.north.pctOfNorthStar2053(),
+                yearsLabel);
+
+        Files.writeString(path, content);
+    }
 
     private static HistoricalYearResult findHist(List<HistoricalYearResult> history, int year) {
         return history.stream().filter(r -> r.inputs().year() == year).findFirst()
